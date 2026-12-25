@@ -13,7 +13,8 @@
 <meta property="og:site_name" content="TinkerPRACTICE">
 <meta property="og:title" content="See the wrong turn behind the wrong answer">
 <meta property="og:description" content="TinkerPRACTICE helps teachers create personalized practice pathways for college math students. Apply for the spring 2027 Calculus pilot by January 20.">
-<meta property="og:image" content="https://tinkerpractice.com/share-preview.png">
+<link rel="preconnect" href="https://docs.google.com">
+<meta property="og:image" content="https://www.tinkerpractice.com/share-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="TinkerPRACTICE: See the wrong turn behind the wrong answer. An ant at corner A of a cube, with a path to corner B.">
@@ -383,6 +384,9 @@ addEventListener('scroll',trail,{passive:true});addEventListener('resize',trail)
 
 /* Both forms are Google Forms. A second load means the form was sent, so shrink it and show its thank-you message */
 document.querySelectorAll('.gform').forEach(f=>{let n=0;f.addEventListener('load',()=>{if(++n<2)return;f.style.height='300px';f.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})})});
+
+/* Once the page itself has loaded, fetch the forms in the background so they are ready before anyone scrolls to them */
+addEventListener('load',()=>document.querySelectorAll('.gform').forEach(f=>f.loading='eager'));
 
 /* Applications close at the end of January 20, 2027, Pacific time */
 if(Date.now()>=Date.parse('2027-01-21T00:00:00-08:00')){
