@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@700&display=swap">
 <style>
-:root{color-scheme:light;--red:#c21f2f;--deep:#9c1423;--yel:#ffc845;--pale:#fff7e3;--bg:#fcf4e6;--ink:#241013;--night:#260c11;--soft:#6d5356;--line:#ece2d3}
+:root{color-scheme:light;--red:#c21f2f;--deep:#9c1423;--yel:#ffc845;--pale:#fff7e3;--bg:#fcf4e6;--ink:#241013;--night:#260c11;--soft:#6d5356;--line:#ece2d3;--edge:#8f7b63}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Inter,"Segoe UI",Arial,sans-serif;overflow-x:clip}
@@ -34,7 +34,8 @@ button{font:600 16px Inter,Arial,sans-serif;color:var(--ink);cursor:pointer;bord
 .ticks{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:16px}
 .ticks li{position:relative;padding-left:44px;line-height:1.5}
 .ticks li::before{content:"";position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='white' stroke-width='2.200' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.500 14.500l3.700 3.700 7.300-7.700'/%3E%3C/svg%3E")}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}footer :focus-visible{outline-color:#fff}
+.note a,.why2 a,footer a{padding:8px 0}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -113,9 +114,9 @@ nav .go{min-height:44px;padding:0 22px;display:none}.on nav .go{display:inline-f
 .game{text-align:center}.ask{font-size:18px}
 #ans{font-size:clamp(38px,5.500vw,66px);font-weight:500;letter-spacing:-.04em;line-height:1.3;white-space:nowrap}
 .pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
-.pick button{background:#fff;box-shadow:inset 0 0 0 1px #dccfb9;min-height:56px;padding:8px 10px;line-height:1.25;font-weight:500;transition:transform .15s}
+.pick button{background:#fff;box-shadow:inset 0 0 0 1px var(--edge);min-height:56px;padding:8px 10px;line-height:1.25;font-weight:500;transition:transform .15s}
 .pick button:not(:disabled):hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1.500px var(--ink)}
-.pick button:disabled{cursor:default;color:#8d7a7c}.pick .y:disabled{background:var(--yel);color:var(--ink);box-shadow:none}.pick .n:disabled{box-shadow:inset 0 0 0 2px var(--red);color:var(--red)}
+.pick button:disabled{cursor:default;color:var(--soft)}.pick .y::before{content:"✓ "}.pick .n::before{content:"✗ "}.pick .y:disabled{background:var(--yel);color:var(--ink);box-shadow:none}.pick .n:disabled{box-shadow:inset 0 0 0 2px var(--red);color:var(--red)}
 #tell{margin-top:18px;font-size:16px;display:grid;gap:8px;justify-items:center}#tell:empty{display:none}#tell button{margin-top:8px}
 .dots{display:flex;justify-content:center;gap:9px;margin:20px 0 8px}.dots i{width:11px;height:11px;border-radius:50%;background:#e4d7bf}.dots .y{background:var(--yel)}.dots .n{background:var(--red)}
 
@@ -127,10 +128,11 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--red);cursor
 
 .row{padding:9px 0;font-size:15px;font-weight:500}
 .cells{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;margin-top:7px}
-.cells>*{height:44px;min-height:0;border-radius:10px;background:#f6f0e6;padding:0}
-.cells .r{background:var(--yel)}.cells .f{background:var(--red);transition:transform .12s}.cells .f:hover{transform:scale(1.070)}
-.cells .s{background:#fff;box-shadow:inset 0 0 0 2px var(--red);color:var(--red);font-size:19px}
-.key{font-size:14px;color:var(--soft);margin-top:10px}.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.cells>*{display:grid;place-items:center;font:600 18px/1 Inter,Arial,sans-serif;height:44px;min-height:0;border-radius:10px;background:#f6f0e6;padding:0}
+.cells .r{background:var(--yel)}.cells .f{background:var(--red);color:#fff;transition:transform .12s}.cells .f:hover{transform:scale(1.070)}
+.cells .s{background:#fff;box-shadow:inset 0 0 0 2px var(--red);color:var(--red)}
+.key{font-size:14px;color:var(--soft);margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 16px}.key span{display:flex;align-items:center;gap:7px}.key i{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font:600 13px/1 Inter,Arial,sans-serif}
+@media(max-width:560px){.cells{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .count{display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:6px}#left{font-size:58px;font-weight:300;line-height:1;letter-spacing:-.05em;color:var(--red)}#need{font-weight:500;line-height:1.4}
 </style>
 <div class="wrap"><div class="story" id="story">
@@ -173,7 +175,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--red);cursor
       <p class="lead">You review, curate and assign the practice pathways your students get.</p></div>
     <div class="panel white">
       <div class="count"><div id="left"></div><p id="need" aria-live="polite"></p></div>
-      <div id="rows"></div><p class="key"><i style="background:var(--red)"></i>Stuck &nbsp; <i style="background:var(--yel)"></i>Fixed it in practice &nbsp; Sample class</p>
+      <div id="rows"></div><p class="key"><span><i style="background:var(--red);color:#fff" aria-hidden="true">!</i>Stuck</span><span><i style="background:var(--yel);color:var(--ink)" aria-hidden="true">✓</i>Fixed it in practice</span><span><i style="box-shadow:inset 0 0 0 2px var(--red);color:var(--red)" aria-hidden="true">→</i>Practice sent</span><span>Sample class</span></p>
     </div>
   </section>
 
@@ -197,7 +199,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--red);cursor
   form,fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
   fieldset{margin:6px 0 0;border:0;border-top:1px solid var(--line);padding:18px 0 0}legend{float:left;grid-column:1/-1;padding:0;font-weight:600;font-size:16px}fieldset label{align-content:end}
   label{font-size:15px;font-weight:500;display:grid;gap:7px;align-content:start}
-  input:not([type=range]),select,textarea{font:400 16px Inter,Arial,sans-serif;height:52px;width:100%;border:1px solid #cbbba5;border-radius:14px;background:#fff;color:var(--ink);padding:0 16px}
+  input:not([type=range]),select,textarea{font:400 16px Inter,Arial,sans-serif;height:52px;width:100%;border:1px solid var(--edge);border-radius:14px;background:#fff;color:var(--ink);padding:0 16px}
   textarea{height:84px!important;padding:12px 16px!important;resize:vertical}
   .wide{grid-column:1/-1}.hp{position:absolute;left:-9999px}.msg{font-weight:500}.msg:empty{display:none}.done h3{font-size:24px;margin-bottom:6px}.opt{font-weight:400;color:var(--soft)}
   #card .note{margin-top:16px}
@@ -238,7 +240,7 @@ summary{list-style:none;cursor:pointer;display:flex;justify-content:space-betwee
 summary::after{content:"";flex:none;width:16px;height:16px;background:linear-gradient(var(--red) 0 0) center/16px 2px no-repeat,linear-gradient(var(--red) 0 0) center/2px 16px no-repeat}[open] summary::after{background:linear-gradient(var(--red) 0 0) center/16px 2px no-repeat}
 details p{padding:0 24px 20px}
 .wl{background:var(--yel);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(28px,5vw,64px);align-items:center;margin-top:clamp(28px,4vw,48px)}.wl p{margin-top:10px}.wl .msg{margin:0}
-#news{grid-template-columns:minmax(0,1fr) auto;align-items:end}#news input{border-radius:999px;border-color:#fff;height:54px;padding:0 22px}
+#news{grid-template-columns:minmax(0,1fr) auto;align-items:end}#news input{border-radius:999px;border-color:#7a5a12;height:54px;padding:0 22px}
 @media(max-width:860px){.qs{columns:1}.wl{grid-template-columns:minmax(0,1fr)}}@media(max-width:440px){#news{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--night);color:#fff;padding:clamp(40px,5vw,60px) max(5vw,20px)}
 footer .in{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}footer address{font-style:normal;font-size:15px;color:#f0dfd6}footer p{font-size:15px}footer a:not(.logo){color:#ffdf9a}
@@ -341,24 +343,24 @@ function guess(i){
   const [,k,what,next]=rounds[rd],ok=i==k;got[rd]=ok;
   pb.forEach((b,j)=>{b.disabled=true;b.className=j==k?'y':j==i?'n':''});if(ok)burst(pb[i]);dots();
   const b=mk('button',rd<3?'Next':'See my score','go');b.onclick=()=>{if(rd<3){rd++;deal();pb[0].focus({preventScroll:true})}else score()};
-  $('tell').replaceChildren(mk('div',(ok?'':'Not quite. ')+what),mk('div','Next up: '+next+'.'),b);
+  $('tell').replaceChildren(mk('div',(ok?'':'Not quite. ')+what),mk('div','Next up: '+next+'.'),b);b.focus({preventScroll:true});
 }
 function score(){
   const n=got.filter(Boolean).length;$('ans').textContent=n+' of 4';
-  const b=mk('button','Play again','go');b.onclick=()=>{rd=0;got=[];deal()};
-  $('tell').replaceChildren(mk('div','TinkerPRACTICE is built to do this for every student. If it isn’t sure, it asks one “why” question before deciding.'),b);if(n==4)burst($('ans'));
+  const b=mk('button','Play again','go');b.onclick=()=>{rd=0;got=[];deal();pb[0].focus({preventScroll:true})};
+  $('tell').replaceChildren(mk('div','TinkerPRACTICE is built to do this for every student. If it isn’t sure, it asks one “why” question before deciding.'),b);b.focus({preventScroll:true});if(n==4)burst($('ans'));
 }
 deal();
 
 /* Sample class: . not seen, r fixed in practice, f stuck, s sorted */
 const cls=[['Squares each term of a sum','rf.rf.rf'],['Cancels terms, not factors','.r.f..r.'],['Reads f(x + h) as f(x) + h','r..rf..r'],['Multiplies derivatives','..rf..r.']];
-$('rows').innerHTML=cls.map(([a,q])=>`<div class="row">${a}<div class="cells">${[...q].map((c,j)=>c=='f'?`<button class="f" aria-label="Student ${j+1}: give practice" aria-pressed="false"></button>`:`<i class="${c=='r'?'r':''}"></i>`).join('')}</div></div>`).join('');
+$('rows').innerHTML=cls.map(([a,q])=>`<div class="row" role="group" aria-label="${a}">${a}<div class="cells">${[...q].map((c,j)=>c=='f'?`<button class="f" aria-label="Student ${j+1}, stuck: send practice" aria-pressed="false">!</button>`:c=='r'?`<i class="r" role="img" aria-label="Student ${j+1}, fixed it in practice">✓</i>`:'<i aria-hidden="true"></i>').join('')}</div></div>`).join('');
 const stuck=[...$('rows').querySelectorAll('button')];
 function count(){
   const n=stuck.filter(b=>b.className=='f').length;$('left').textContent=n;
   $('need').textContent=n==stuck.length?'students are stuck. Tap red to send practice.':n?(n==1?'student':'students')+' to go.':'All sorted. That’s your next class planned.';return n;
 }
-stuck.forEach(b=>b.onclick=()=>{const on=b.className=='f';b.className=on?'s':'f';b.textContent=on?'✓':'';b.setAttribute('aria-pressed',on);
+stuck.forEach(b=>b.onclick=()=>{const on=b.className=='f';b.className=on?'s':'f';b.textContent=on?'→':'!';b.setAttribute('aria-pressed',on);
   if(!calm)b.animate([{transform:'scale(.6)'},{transform:'scale(1.2)'},{transform:'none'}],280);if(!count()&&on)burst($('left'))});
 count();
 
