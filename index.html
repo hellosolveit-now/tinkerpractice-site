@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TinkerPRACTICE</title>
+<meta name="claude:search" content="Landing page and pilot sign-up for TinkerPRACTICE, a practice tool for college math that finds the misconception behind a wrong answer. Visitors help an ant cross a cube, play a short spot-the-mistake game, tap a sample class board, and register interest in the spring 2027 Calculus pilot or join a product waitlist. One warm cream page with rounded white panels in red and yellow, joined by an ant’s dotted trail.">
+<meta name="description" content="TinkerPRACTICE helps teachers create personalized practice pathways for college math students. Apply for the spring 2027 Calculus pilot by January 20.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@700&display=swap">
+<style>
+:root{color-scheme:light;--red:#c21f2f;--deep:#9c1423;--yel:#ffc845;--pale:#fff7e3;--bg:#fcf4e6;--ink:#241013;--night:#260c11;--soft:#6d5356;--line:#ece2d3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Inter,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1{font-weight:500;font-size:clamp(38px,4.9vw,62px);line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
+h2{font-weight:600;font-size:clamp(29px,3.5vw,44px);line-height:1.16;letter-spacing:-.025em;text-wrap:balance}
+h3{font-weight:600;font-size:19px;line-height:1.35}
+a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(64px,8vw,112px) max(5vw,20px)}.in{max-width:1180px;margin:auto}
+.lead{font-size:18px;max-width:56ch;margin-top:18px}
+.mid{text-align:center}.mid h2,.mid .lead{margin-inline:auto}.mid h2{max-width:22ch}
+.pale{background:var(--pale)}
+.note{font-size:14px;line-height:1.5;color:var(--soft)}
+.logo,.tp{font-family:Poppins,Inter,sans-serif;font-weight:700;letter-spacing:-.02em;color:#fff;background:var(--red);white-space:nowrap;text-decoration:none}
+.logo{font-size:21px;border-radius:999px;padding:9px 18px}.tp{border-radius:.3em;padding:.08em .32em}
+.logo b,.tp b{color:var(--yel)}
+button{font:600 16px Inter,Arial,sans-serif;color:var(--ink);cursor:pointer;border:0;min-height:50px;border-radius:999px}
+.go{background:var(--red);color:#fff;font-weight:600;font-size:16px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 28px;border-radius:999px;transition:background .15s,transform .15s}
+.go:hover{background:var(--deep);transform:translateY(-1px)}
+.go.line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.500px var(--ink)}.go.line:hover{background:var(--pale)}
+.panel{border-radius:32px;padding:clamp(20px,3vw,40px)}
+.ticks{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:16px}
+.ticks li{position:relative;padding-left:44px;line-height:1.5}
+.ticks li::before{content:"";position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='white' stroke-width='2.200' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.500 14.500l3.700 3.700 7.300-7.700'/%3E%3C/svg%3E")}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ant" viewBox="-20 -14 40 28" overflow="visible">
+  <g stroke="#2b1114" stroke-width="2" stroke-linecap="round" fill="none"><path class="lg" d="M-3 0-9-11M3 0 8-11M0 0 0 12"/><path class="lg b" d="M-3 0-9 11M3 0 8 11M0 0 0-12"/><path d="M11-2 17-8M11 2 17 8"/></g>
+  <g fill="#2b1114"><ellipse cx="-10" rx="8" ry="6"/><ellipse rx="5" ry="4"/><ellipse cx="9" rx="5.5" ry="5"/></g>
+  <g id="hat" stroke="#2b1114" stroke-width="1.2" stroke-linejoin="round"><path d="M3-5Q5-17 13-19Q10-13 16-5Z" fill="#c21f2f"/><rect x="1.5" y="-7.5" width="16" height="5" rx="2.5" fill="#fff"/><circle cx="14" cy="-19" r="3.2" fill="#fff"/></g></symbol></svg>
+
+<style>
+.bar{position:sticky;top:0;z-index:6;background:var(--bg);padding:0 max(5vw,20px);border-bottom:1px solid transparent;transition:border-color .2s}.bar.on{border-color:#e8d9bf}
+nav{max-width:1180px;margin:auto;height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+nav div{display:flex;gap:clamp(16px,3vw,40px);margin-left:auto}nav div a{text-decoration:none;font-size:16px;padding:10px 0;white-space:nowrap}nav div a:hover{text-decoration:underline}
+nav .go{min-height:44px;padding:0 22px;display:none}.on nav .go{display:inline-flex}
+@media(max-width:760px){nav{height:66px;gap:12px}nav .logo{font-size:18px;padding:8px 14px}nav .go{padding:0 16px;font-size:15px}nav div a:not(:last-child),.on nav div{display:none}}
+.hero{padding:0 max(5vw,20px) clamp(56px,7vw,96px)}
+.hero .lead{font-size:20px;max-width:34ch;margin-top:24px}
+.hero .in{min-height:min(620px,calc(100vh - 150px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;padding-top:clamp(16px,3vw,40px)}
+.eye{font-size:15px;color:var(--soft);margin-top:16px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.puz{background:var(--yel)}.puz{padding-bottom:18px}.puz h2{text-align:center;font-size:clamp(19px,1.700vw,22px);line-height:1.35;letter-spacing:-.01em;text-wrap:wrap}
+#cube{display:block;width:100%;height:clamp(250px,40vh,340px);margin:6px 0 10px;touch-action:pan-y;cursor:grab;overflow:visible}#cube:active{cursor:grabbing}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opts button{background:#fff;font-size:18px;transition:transform .15s}.opts button:hover{transform:translateY(-2px)}
+.opts button[aria-pressed=true]{background:var(--red);color:#fff}.opts button.ok[aria-pressed=true]{background:var(--ink)}
+.under{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;min-height:58px}#say{font-weight:500;font-size:16px;line-height:1.45}
+#flat{flex:none;background:none;box-shadow:inset 0 0 0 1.500px var(--ink);padding:0 18px;min-height:44px;font-size:15px}
+@keyframes lg{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.walk .lg{animation:lg .14s linear infinite alternate}.walk .b{animation-direction:alternate-reverse}
+.bit{position:fixed;z-index:9;pointer-events:none;font-weight:600;font-size:26px;line-height:1}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="bar" id="bar"><nav aria-label="Main"><a class="logo" href="#top">Tinker<b>PRACTICE</b></a>
+  <div><a href="#how">How it works</a><a href="#why">Why it works</a><a href="#questions">Questions</a><a href="#waitlist">Waitlist</a></div>
+  <a class="go apply" href="#apply">Join the pilot</a></nav></div>
+<header class="hero" id="top">
+  <div class="in">
+    <div>
+      <h1>See the wrong turn behind the wrong answer</h1>
+      <p class="lead">Helping teachers create personalized practice pathways for college math students.</p>
+      <p class="btns"><a class="go apply" href="#apply">Join the pilot <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h15M10.500 1.500 16 7l-5.500 5.500"/></svg></a></p>
+      <p class="eye" id="call">Calculus, spring 2027. Apply by January 20.</p>
+    </div>
+    <div class="panel puz">
+      <h2>Each side is 1. What’s the ant’s shortest path from A to B?</h2>
+      <svg id="cube" viewBox="0 0 400 350" tabindex="0" role="slider" aria-label="Where the ant crosses the edge of a cube with sides of 1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></svg>
+      <div class="opts" id="opts"><button aria-pressed="false">√3</button><button aria-pressed="false">1 + √2</button><button class="ok" aria-pressed="false">√5</button></div>
+      <div class="under"><p id="say" aria-live="polite"></p><button id="flat" aria-pressed="false" hidden>Unfold</button></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<style>
+.story{position:relative;max-width:1180px;margin:auto;padding-left:clamp(40px,8vw,104px)}
+.wrap{padding:0 max(5vw,20px)}
+#line{position:absolute;left:clamp(12px,2.200vw,27px);top:14px;bottom:0;width:4px;margin-left:-2px;background:radial-gradient(circle,#d9c39a 1.900px,transparent 2.500px) 50% 0/4px 14px repeat-y}
+#done{position:absolute;inset:0 0 auto;height:0;border-radius:4px;background:var(--red)}
+#walker{position:absolute;left:50%;top:0;width:46px;height:33px;margin:-16px 0 0 -23px;overflow:visible;transform:rotate(90deg);z-index:3}
+.stop{position:relative;padding-bottom:clamp(72px,9vw,128px)}
+.stop::before{content:attr(data-n);position:absolute;left:calc(clamp(12px,2.200vw,27px) - clamp(40px,8vw,104px));top:0;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:var(--red);color:#fff;font-weight:600;display:grid;place-items:center;box-shadow:0 0 0 7px var(--bg);z-index:2}
+.stop.end::before{background:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.250fr);gap:clamp(28px,5vw,64px);align-items:start}
+.stop h2{padding-top:2px}.white{background:#fff;box-shadow:0 12px 36px rgba(96,60,10,.08)}
+.start{padding-bottom:clamp(56px,7vw,88px)}.start h2{max-width:22ch}.start .lead{font-size:19px}
+.sum{font-weight:600;white-space:nowrap}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}@media(max-width:440px){.stop::before{width:32px;height:32px;margin-left:-16px;font-size:15px}.stop .panel{padding:18px 14px}}
+
+.game{text-align:center}.ask{font-size:18px}
+#ans{font-size:clamp(38px,5.500vw,66px);font-weight:500;letter-spacing:-.04em;line-height:1.3;white-space:nowrap}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.pick button{background:#fff;box-shadow:inset 0 0 0 1px #dccfb9;min-height:56px;padding:8px 10px;line-height:1.25;font-weight:500;transition:transform .15s}
+.pick button:not(:disabled):hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1.500px var(--ink)}
+.pick button:disabled{cursor:default;color:#8d7a7c}.pick .y:disabled{background:var(--yel);color:var(--ink);box-shadow:none}.pick .n:disabled{box-shadow:inset 0 0 0 2px var(--red);color:var(--red)}
+#tell{margin-top:18px;font-size:16px;display:grid;gap:8px;justify-items:center}#tell:empty{display:none}#tell button{margin-top:8px}
+.dots{display:flex;justify-content:center;gap:9px;margin:20px 0 8px}.dots i{width:11px;height:11px;border-radius:50%;background:#e4d7bf}.dots .y{background:var(--yel)}.dots .n{background:var(--red)}
+
+.eq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,36px);text-align:center}
+.eq strong{display:block;font-weight:500;font-size:clamp(24px,3.600vw,42px);line-height:1.2;letter-spacing:-.04em;white-space:nowrap}.eq span{color:var(--red)}
+.eq svg{display:block;width:100%;margin:12px auto 0}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--red);cursor:pointer}
+.xs{display:block;margin-top:20px;font-weight:600}#miss{margin-top:4px}
+
+.row{padding:9px 0;font-size:15px;font-weight:500}
+.cells{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;margin-top:7px}
+.cells>*{height:44px;min-height:0;border-radius:10px;background:#f6f0e6;padding:0}
+.cells .r{background:var(--yel)}.cells .f{background:var(--red);transition:transform .12s}.cells .f:hover{transform:scale(1.070)}
+.cells .s{background:#fff;box-shadow:inset 0 0 0 2px var(--red);color:var(--red);font-size:19px}
+.key{font-size:14px;color:var(--soft);margin-top:10px}.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.count{display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:6px}#left{font-size:58px;font-weight:300;line-height:1;letter-spacing:-.05em;color:var(--red)}#need{font-weight:500;line-height:1.4}
+</style>
+<div class="wrap"><div class="story" id="story">
+  <div id="line" aria-hidden="true"><i id="done"></i><svg id="walker"><use href="#ant" width="46" height="33"/></svg></div>
+
+  <section class="stop start" data-n="A" id="how">
+    <h2>Follow one wrong answer to your next class</h2>
+    <p class="lead">A student writes <span class="sum">(3 + x)² = 9 + x²</span>. Here is what <span class="tp">Tinker<b>PRACTICE</b></span> does with it.</p>
+  </section>
+
+  <section class="stop two" data-n="1">
+    <div><h2>Find the wrong turn</h2>
+      <p class="lead">Students show their work. The diagnostic engine traces where it went off course and names the misconception. The same problem can go wrong in different ways, so try it yourself.</p></div>
+    <div class="panel white game">
+      <p class="ask" id="ask">A student expands (3 + x)²</p>
+      <p id="ans" aria-live="polite"></p>
+      <div class="pick" id="pick"></div>
+      <div id="tell" aria-live="polite"></div>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <p class="note">Student answers are made up for this example.</p>
+    </div>
+  </section>
+
+  <section class="stop two" data-n="2">
+    <div><h2>Practice the difference</h2>
+      <p class="lead">The next step matches the mistake. For the student who wrote 9 + x², it can be a contrastive pair: two near-identical problems, side by side, so the difference is hard to miss.</p></div>
+    <div class="panel white">
+      <div class="eq">
+        <div><strong>(3<span>·</span>x)²</strong><svg id="s1" viewBox="0 0 300 300" role="img" aria-label="Nine x by x tiles"></svg></div>
+        <div><strong>(3<span>+</span>x)²</strong><svg id="s2" viewBox="0 0 300 300" role="img" aria-label="A 9, two 3x strips in red, and x squared"></svg></div>
+      </div>
+      <label class="xs" for="xval"><span id="xv">x = 2</span><input type="range" id="xval" min="1" max="4" step="0.5" value="2"></label>
+      <p id="miss" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="stop two" data-n="3" id="teachers">
+    <div><h2>Bring it back to class</h2>
+      <p class="lead">You see who fixed it in practice and who is still stuck. The Educator Action Board turns the class’s work into a heat map, student highlights and next steps.</p>
+      <p class="lead">You review, curate and assign the practice pathways your students get.</p></div>
+    <div class="panel white">
+      <div class="count"><div id="left"></div><p id="need" aria-live="polite"></p></div>
+      <div id="rows"></div><p class="key"><i style="background:var(--red)"></i>Stuck &nbsp; <i style="background:var(--yel)"></i>Fixed it in practice &nbsp; Sample class</p>
+    </div>
+  </section>
+
+  <style>
+  .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:32px;padding:clamp(24px,3vw,40px) 0}
+  .facts>div{padding:0 clamp(20px,2.500vw,36px)}.facts>div+div{border-left:1px solid var(--line)}.facts h3{margin-bottom:8px}.facts .note{margin-top:10px}
+  .why2{margin-top:28px;max-width:70ch}
+  @media(max-width:860px){.facts>div+div{border:0;border-top:1px solid var(--line);margin-top:24px;padding-top:24px}.facts{grid-template-columns:minmax(0,1fr)}}
+  </style>
+  <section class="stop" data-n="✓" id="why">
+    <h2>Why each step works</h2>
+    <div class="panel white facts">
+      <div><h3>Find the wrong turn</h3><p>In middle school science, teachers who could predict their students’ common wrong answers saw larger learning gains.</p><p class="note"><a href="https://psycnet.apa.org/record/2013-34428-006">Sadler et al., 2013</a></p></div>
+      <div><h3>Practice the difference</h3><p>In one online course, extra practice was linked to about six times the learning benefit of extra reading or video.</p><p class="note"><a href="https://doi.org/10.1145/2724660.2724681">Koedinger et al., 2015</a></p></div>
+      <div><h3>Bring it back to class</h3><p>Feedback on the task and on how a student approached it is central to our design.</p><p class="note"><a href="https://journals.sagepub.com/doi/abs/10.3102/003465430298487">Hattie &amp; Timperley, 2007</a></p></div>
+    </div>
+    <p class="why2"><span class="tp">Tinker<b>PRACTICE</b></span> is being developed for College Algebra and Calculus I by YouLEAD Academy, with WestEd as independent research partner. <a href="https://ies.ed.gov/use-work/awards/tinkerpractice-using-adaptive-misconception-detection-and-contrastive-practice-support-students-and">Supported by IES</a>.</p>
+  </section>
+
+  <style>
+  form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
+  label{font-size:15px;font-weight:500;display:grid;gap:7px;align-content:start}
+  input:not([type=range]),select,textarea{font:400 16px Inter,Arial,sans-serif;height:52px;width:100%;border:1px solid #cbbba5;border-radius:14px;background:#fff;color:var(--ink);padding:0 16px}
+  textarea{height:84px!important;padding:12px 16px!important;resize:vertical}
+  .wide{grid-column:1/-1}.hp{position:absolute;left:-9999px}.msg{font-weight:500}.msg:empty{display:none}.done h3{font-size:24px;margin-bottom:6px}.opt{font-weight:400;color:var(--soft)}
+  #card .note{margin-top:16px}
+  .end{padding-bottom:clamp(56px,7vw,96px)}
+  @media(max-width:440px){form{grid-template-columns:minmax(0,1fr)}}
+  </style>
+  <section class="stop end two" data-n="B" id="apply">
+    <div><h2>Now, your Calculus class</h2>
+      <p class="lead">We’re choosing a small group of instructors for the spring 2027 pilot. Community colleges are especially welcome.</p>
+      <ul class="ticks"><li>Calculus instructors and department heads, anywhere in the US</li><li>About 2 hours a week for 2 to 6 weeks</li><li>Participating instructors are compensated</li><li>Apply by Wednesday, January 20, 2027</li></ul></div>
+    <div class="panel white" id="card">
+      <form id="pilot" name="pilot" method="POST" data-netlify="true" netlify-honeypot="website">
+      <input type="hidden" name="form-name" value="pilot">
+      <label class="hp" aria-hidden="true">Leave this empty<input id="p-website" name="website" tabindex="-1" autocomplete="off"></label>
+      <label>Name<input id="p-name" name="name" autocomplete="name" required></label>
+      <label>Work email<input id="p-email" name="email" type="email" autocomplete="email" required></label>
+      <label>College<input id="p-college" name="college" autocomplete="organization" required></label>
+      <label>Type of college<select id="p-type" name="college-type" required><option value="">Choose one</option><option>Community college</option><option>Four-year college or university</option><option>Other</option></select></label>
+      <label class="wide">Your role<select id="p-role" name="role" required><option value="">Choose one</option><option>Calculus instructor</option><option>Department head</option><option>Both</option></select></label>
+      <label>Calculus sections this spring<input id="p-sections" name="sections" type="number" inputmode="numeric" min="0" max="99" required></label>
+      <label>Students, roughly<input id="p-students" name="students" type="number" inputmode="numeric" min="0" max="5000" required></label>
+      <label class="wide"><span>What do your students get stuck on most? <span class="opt">Optional</span></span><textarea id="p-stuck" name="stuck-on"></textarea></label>
+      <button class="go wide">I’m interested</button>
+      <p class="msg wide" role="status"></p>
+    </form>
+      <p class="note">This is an interest form. It doesn’t enroll you in the pilot. Questions? <a href="mailto:shekhar@youlead.cc">shekhar@youlead.cc</a></p></div>
+  </section>
+</div></div>
+
+<style>
+.after{max-width:1180px;margin:auto;padding:clamp(48px,6vw,80px) 0;border-top:1px solid #e8d9bf}
+.qs{columns:2;column-gap:20px;margin-top:28px}
+details{break-inside:avoid;border-radius:20px;margin-bottom:14px;background:#fff}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:19px 24px;font-weight:600;line-height:1.4;border-radius:20px}summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:16px;height:16px;background:linear-gradient(var(--red) 0 0) center/16px 2px no-repeat,linear-gradient(var(--red) 0 0) center/2px 16px no-repeat}[open] summary::after{background:linear-gradient(var(--red) 0 0) center/16px 2px no-repeat}
+details p{padding:0 24px 20px}
+.wl{background:var(--yel);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(28px,5vw,64px);align-items:center;margin-top:clamp(28px,4vw,48px)}.wl p{margin-top:10px}.wl .msg{margin:0}
+#news{grid-template-columns:minmax(0,1fr) auto;align-items:end}#news input{border-radius:999px;border-color:#fff;height:54px;padding:0 22px}
+@media(max-width:860px){.qs{columns:1}.wl{grid-template-columns:minmax(0,1fr)}}@media(max-width:440px){#news{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--night);color:#fff;padding:clamp(40px,5vw,60px) max(5vw,20px)}
+footer .in{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}footer address{font-style:normal;font-size:15px;color:#f0dfd6}footer p{font-size:15px}footer a:not(.logo){color:#ffdf9a}
+</style>
+<div class="wrap"><section class="after" id="questions">
+  <h2>Questions instructors ask</h2>
+  <div class="qs"><details open><summary>Who can apply?</summary><p>Calculus instructors and department heads, anywhere in the US. Community colleges are especially welcome.</p></details><details><summary>How much time does it take?</summary><p>About 2 hours a week for 2 to 6 weeks.</p></details><details><summary>Are instructors compensated?</summary><p>Yes. Participating instructors are compensated.</p></details><details><summary>How would my class use it?</summary><p>In class, you work through an example with gaps together, then vary one feature and see what changes. After class, students practice on their own for revision, homework or self-study.</p></details><details><summary>Does the form sign me up?</summary><p>No. It is an interest form and doesn’t enroll you in the pilot. We’ll be in touch by email.</p></details><details><summary>What if I can’t join this spring?</summary><p><a href="#waitlist">Join the waitlist</a> and we’ll email you when the finished product is ready to try.</p></details></div>
+  <div class="panel wl" id="waitlist"><div><h2>Try it when it’s ready</h2><p>Not teaching this spring, or just curious? Join the waitlist and we’ll email you when the finished product is ready to try.</p></div>
+  <form id="news" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="website">
+    <input type="hidden" name="form-name" value="waitlist">
+    <label class="hp" aria-hidden="true">Leave this empty<input id="n-website" name="website" tabindex="-1" autocomplete="off"></label>
+    <label>Email<input id="n-email" name="email" type="email" autocomplete="email" required></label>
+    <button class="go">Join the waitlist</button>
+    <p class="msg wide" role="status"></p>
+  </form></div>
+</section></div>
+</main>
+<footer><div class="in"><span class="logo">Tinker<b>PRACTICE</b></span>
+  <address>YouLEAD Academy LLC<br>1601 Bayshore Highway, Suite 240<br>Burlingame, CA 94010</address>
+  <p><a href="mailto:shekhar@youlead.cc">shekhar@youlead.cc</a> &nbsp;·&nbsp; © 2026 YouLEAD Academy LLC</p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function mk(tag,txt,cls){
+  const e=document.createElement(tag);if(cls)e.className=cls;
+  txt.split('TinkerPRACTICE').forEach((x,i)=>{if(i){const n=document.createElement('span'),b=document.createElement('b');n.className='tp';b.textContent='PRACTICE';n.append('Tinker',b);e.append(n)}e.append(x)});
+  return e}
+/* A small shower of math symbols from an element */
+function burst(el){
+  if(calm)return;const q=el.getBoundingClientRect(),X=q.x+q.width/2,Y=q.y+q.height/2;
+  for(let i=0;i<18;i++){const b=mk('span','+×÷√=x²'[i%7],'bit');b.style.cssText=`left:${X}px;top:${Y}px;color:${['#c21f2f','#2b1114','#fff'][i%3]}`;document.body.append(b);
+    const a=i/18*6.28,d=90+Math.random()*110;
+    b.animate([{transform:'translate(-50%,-50%) scale(.3)'},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d-50}px) rotate(${Math.random()*300-150}deg)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(a)*d*1.2}px,${Math.sin(a)*d+90}px) rotate(200deg)`,opacity:0}],{duration:1100+Math.random()*400,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>b.remove()}
+}
+
+/* Cube: t folds (0) to flat (1), u is where the path crosses the edge, w is how far the ant has walked */
+const S=165;let t=0,u=1,w=0,mode='',run=0,walking=false,x0=0;
+const mix=(a,b)=>a+(b-a)*t;
+function draw(){
+  const x=mix(58,118),y=mix(120,176),dx=mix(118,0),dy=mix(-52,-S),k=1-t*.06;x0=x;
+  const A=[x,y+S],B=[x+S+dx,y+dy],C=[x+S,y],D=[x,y],E=[x+dx,y+dy],G=[x+S,y+S],M=[x+S*u,y],H=[G[0]+118*(1-t),G[1]-52*(1-t)];
+  const pt=a=>a.map(p=>p.map(n=>n.toFixed(1)).join()).join(' ');
+  const poly=(a,f,o=1)=>`<polygon points="${pt(a)}" fill="${f}" opacity="${o}" stroke="#2b1114" stroke-width="2.5" stroke-linejoin="round"/>`;
+  const line=(a,d='')=>`<polyline points="${pt(a)}" fill="none" stroke="#c21f2f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" ${d}/>`;
+  const way=mode=='tunnel'?[A,B]:[A,M,B],len=way.slice(1).map((p,i)=>Math.hypot(p[0]-way[i][0],p[1]-way[i][1]));
+  let go=w*len.reduce((a,b)=>a+b),i=0;while(i<len.length-1&&go>len[i])go-=len[i++];
+  const p=way[i],q=way[i+1],f=go/len[i],P=[p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f],ang=Math.atan2(q[1]-p[1],q[0]-p[0])*57.3;
+  const dot=(p,n,o)=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="#2b1114"/><text x="${p[0]+o}" y="${p[1]+7}" font-size="23" font-weight="700" text-anchor="middle" fill="#2b1114">${n}</text>`;
+  $('flat').hidden=mode!='path';
+  $('cube').innerHTML=`<g id="cg" transform="translate(200 175) scale(${k}) translate(-200 -175)">`+
+    (t<.98?poly([G,H,B,C],'#e3a51c',1-t):'')+poly([D,C,B,E],'#fff3d2')+poly([A,G,C,D],'#fff')+
+    (mode=='tunnel'?line([A,B],'stroke-dasharray="2 13"'):mode?line([A,M,B]):'')+dot(A,'A',-26)+dot(B,'B',26)+
+    (mode=='path'?`<circle cx="${M[0]}" cy="${M[1]}" r="12" fill="#fff" stroke="#c21f2f" stroke-width="5"/>`:'')+
+    `<g class="${walking?'walk':''}" transform="translate(${P}) rotate(${ang})"><use href="#ant" x="-26" y="-18" width="52" height="36"/></g></g>`;
+}
+/* Runs steps [milliseconds, frame function] in order; a new run replaces the last */
+async function play(...steps){
+  const id=++run;
+  for(const [ms,f] of steps){
+    if(calm){f(1);draw();continue}
+    const z=performance.now();let p=0;
+    while(p<1){await new Promise(requestAnimationFrame);if(id!=run)return;p=Math.min(1,(performance.now()-z)/ms);f(p);draw()}
+  }
+}
+const say=x=>$('say').textContent=x,btn=[...$('opts').children],press=i=>btn.forEach((c,j)=>c.setAttribute('aria-pressed',j==i));
+const len=()=>Math.hypot(1,u)+Math.hypot(1,1-u);
+const fold=to=>{const a=t;$('flat').textContent=to?'Fold':'Unfold';$('flat').setAttribute('aria-pressed',!!to);return [a==to?1:650,p=>t=a+(to-a)*(1-(1-p)**3)]};
+const walk=(ms=1500)=>[ms,p=>{w=p;walking=p<1}];
+function val(){$('cube').setAttribute('aria-valuenow',Math.round(u*100));$('cube').setAttribute('aria-valuetext','Path length '+len().toFixed(2))}
+btn[0].onclick=()=>{press(0);mode='tunnel';w=0;say('Ants can’t tunnel! Straight-line distance isn’t surface distance.');play(fold(0),[900,p=>{w=.24*Math.abs(Math.sin(p*9.42))*(1-p*.4);walking=p<1}],[1,()=>w=0])};
+btn[1].onclick=()=>{press(1);mode='path';u=1;w=0;val();say('2.41. It stays on the surface, but there’s a shortcut. Drag the dot.');play(fold(0),walk())};
+btn[2].onclick=()=>{press(2);mode='path';u=.5;w=0;val();say('Yes! Lay two faces flat and it’s one straight line: √5, about 2.24.');play(fold(1),walk(),[1,()=>burst($('cube'))])};
+function cross(v){
+  run++;walking=false;w=0;const was=u;u=Math.max(0,Math.min(1,v));if(Math.abs(u-.5)<.03)u=.5;
+  mode='path';press(-1);val();
+  say(u==.5?'2.24. That’s the shortest!':len().toFixed(2)+'. Can you go shorter?');draw();
+  return u==.5&&was!=.5;
+}
+$('flat').onclick=()=>{if(mode!='path')mode='path';play(fold(t>.5?0:1),walk())};
+{const c=$('cube');let on=false,won=false;
+ const at=e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform($('cg').getScreenCTM().inverse());cross((q.x-x0)/S)};
+ c.onpointerdown=e=>{on=true;c.setPointerCapture(e.pointerId);at(e)};c.onpointermove=e=>on&&at(e);
+ c.onpointerup=()=>{if(!on)return;on=false;play(walk(1200),[1,()=>u==.5&&!won&&(won=true,burst(c))])};c.onpointercancel=()=>on=false;
+ c.onkeydown=e=>{const d={ArrowLeft:-.05,ArrowDown:-.05,ArrowRight:.05,ArrowUp:.05}[e.key];if(d){e.preventDefault();cross(+(u+d).toFixed(2))}}}
+draw();
+
+/* Spot the mistake: answer, right choice, what happened, what the student gets next */
+const kinds=['All good','Small slip','Mixed up two ideas','Missing the idea'];
+const rounds=[['9 + x²',2,'This student squared each term and lost the middle, treating a sum like a product.','the student chooses SmartHINTS or a contrastive pair of problems, then tries again'],['9 + 5x + x²',1,'The idea is right: there are two middle terms. But 3x + 3x isn’t 5x.','a fine hint, then a retry'],['6 + 2x',3,'This student doubled instead of multiplying the bracket by itself.','a worked example with gaps to fill, then a pair to compare'],['9 + 6x + x²',0,'The reasoning is sound from start to finish.','a harder problem']];
+let rd=0,got=[];
+kinds.forEach((n,i)=>{const b=mk('button',n);b.onclick=()=>guess(i);$('pick').append(b)});
+const pb=[...$('pick').children];
+function deal(){
+  $('ans').textContent=rounds[rd][0];$('tell').textContent='';pb.forEach(b=>{b.disabled=false;b.className=''});dots();
+  if(!calm)$('ans').animate([{transform:'translateY(24px) rotate(-3deg)',opacity:0},{transform:'none',opacity:1}],{duration:320,easing:'cubic-bezier(.2,1.5,.5,1)'});
+}
+function dots(){$('dots').replaceChildren(...rounds.map((_,i)=>mk('i','',i in got?(got[i]?'y':'n'):'')))}
+function guess(i){
+  const [,k,what,next]=rounds[rd],ok=i==k;got[rd]=ok;
+  pb.forEach((b,j)=>{b.disabled=true;b.className=j==k?'y':j==i?'n':''});if(ok)burst(pb[i]);dots();
+  const b=mk('button',rd<3?'Next':'See my score','go');b.onclick=()=>{if(rd<3){rd++;deal();pb[0].focus({preventScroll:true})}else score()};
+  $('tell').replaceChildren(mk('div',(ok?'':'Not quite. ')+what),mk('div','Next up: '+next+'.'),b);
+}
+function score(){
+  const n=got.filter(Boolean).length;$('ans').textContent=n+' of 4';
+  const b=mk('button','Play again','go');b.onclick=()=>{rd=0;got=[];deal()};
+  $('tell').replaceChildren(mk('div','TinkerPRACTICE is built to do this for every student. If it isn’t sure, it asks one “why” question before deciding.'),b);if(n==4)burst($('ans'));
+}
+deal();
+
+/* Sample class: . not seen, r fixed in practice, f stuck, s sorted */
+const cls=[['Squares each term of a sum','rf.rf.rf'],['Cancels terms, not factors','.r.f..r.'],['Reads f(x + h) as f(x) + h','r..rf..r'],['Multiplies derivatives','..rf..r.']];
+$('rows').innerHTML=cls.map(([a,q])=>`<div class="row">${a}<div class="cells">${[...q].map((c,j)=>c=='f'?`<button class="f" aria-label="Student ${j+1}: give practice" aria-pressed="false"></button>`:`<i class="${c=='r'?'r':''}"></i>`).join('')}</div></div>`).join('');
+const stuck=[...$('rows').querySelectorAll('button')];
+function count(){
+  const n=stuck.filter(b=>b.className=='f').length;$('left').textContent=n;
+  $('need').textContent=n==stuck.length?'students are stuck. Tap red to send practice.':n?(n==1?'student':'students')+' to go.':'All sorted. That’s your next class planned.';return n;
+}
+stuck.forEach(b=>b.onclick=()=>{const on=b.className=='f';b.className=on?'s':'f';b.textContent=on?'✓':'';b.setAttribute('aria-pressed',on);
+  if(!calm)b.animate([{transform:'scale(.6)'},{transform:'scale(1.2)'},{transform:'none'}],280);if(!count()&&on)burst($('left'))});
+count();
+
+/* Two squares */
+function pair(){
+  const x=+$('xval').value,L=296,o=2,cell=(a,b,w,h,f,n)=>`<rect x="${a}" y="${b}" width="${w}" height="${h}" fill="${f}" stroke="#2b1114" stroke-width="2.5"/><text x="${a+w/2}" y="${b+h/2+8}" text-anchor="middle" font-size="24" font-weight="600" fill="${f=='#c21f2f'?'#fff':'#2b1114'}">${n}</text>`;
+  $('xv').textContent='x = '+x;
+  $('s1').innerHTML=[...Array(9)].map((_,i)=>cell(o+i%3*L/3,o+(i/3|0)*L/3,L/3,L/3,'#fff3d2','x²')).join('');
+  const w=L*3/(3+x),v=L-w;
+  $('s2').innerHTML=cell(o,o,w,w,'#fff3d2','9')+cell(o+w,o,v,w,'#c21f2f','3x')+cell(o,o+w,w,v,'#c21f2f','3x')+cell(o+w,o+w,v,v,'#fff3d2','x²');
+  $('miss').textContent=`A student who writes 9 + x² gets ${9+x*x} and misses the two red strips, worth ${6*x}. Solving both, then explaining the difference, brings that to the surface.`;
+}
+$('xval').oninput=pair;pair();
+
+/* The Christmas hat comes out in December and goes away after January 1 */
+{const d=new Date;if(d.getMonth()!=11&&!(d.getMonth()==0&&d.getDate()==1))$('hat').remove()}
+
+/* The ant walks the trail from A to B as you scroll */
+let still=0;
+function trail(){
+  $('bar').classList.toggle('on',scrollY>innerHeight*.6);
+  $('line').style.bottom=$('apply').offsetHeight-8+'px';
+  const q=$('line').getBoundingClientRect(),end=q.height,y=Math.max(46,Math.min(end,innerHeight*.45-q.top));
+  $('walker').style.top=y+'px';$('done').style.height=y+'px';
+  if(!calm&&y>46&&y<end){$('walker').classList.add('walk');clearTimeout(still);still=setTimeout(()=>$('walker').classList.remove('walk'),160)}
+}
+addEventListener('scroll',trail,{passive:true});addEventListener('resize',trail);trail();
+
+/* Both forms are saved by Netlify Forms once the site is live there */
+const preview=!!window.claude||!/^https?:$/.test(location.protocol)||/claude|anthropic|localhost|127\.0/.test(location.hostname);
+function wire(form,head,text){
+  const msg=form.querySelector('.msg'),b=form.querySelector('button');
+  form.onsubmit=async e=>{
+    e.preventDefault();
+    if(preview){msg.textContent='This is a preview, so nothing was sent or saved.';return}
+    b.disabled=true;msg.textContent='Sending…';
+    try{
+      const q=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()});
+      if(!q.ok)throw 0;
+      const d=mk('div','','done');d.tabIndex=-1;d.append(mk('h3',head),mk('p',text));
+      form.previousElementSibling?.matches('h3')&&form.previousElementSibling.remove();form.replaceWith(d);d.focus();
+    }catch{msg.textContent='That didn’t go through. Please try again, or email shekhar@youlead.cc.';b.disabled=false}
+  };
+}
+wire($('pilot'),'Thanks for your interest.','We’ll be in touch by email about the pilot.');
+wire($('news'),'You’re on the list.','We’ll email you when TinkerPRACTICE is ready to try.');
+
+/* Applications close at the end of January 20, 2027, Pacific time */
+if(Date.now()>=Date.parse('2027-01-21T00:00:00-08:00')){
+  $('call').textContent='Applications for the spring 2027 pilot have closed.';
+  document.querySelectorAll('a.apply').forEach(a=>{a.textContent='Join the waitlist';a.href='#waitlist'});
+  $('pilot').replaceWith(mk('p','Applications closed on January 20, 2027. You can still join the waitlist below.'));
+}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
