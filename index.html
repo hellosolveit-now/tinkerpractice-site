@@ -3,9 +3,22 @@
 <head>
 <meta charset="utf-8">
 <title>TinkerPRACTICE</title>
-<meta name="claude:search" content="Landing page and pilot sign-up for TinkerPRACTICE, a practice tool for college math that finds the misconception behind a wrong answer. Visitors help an ant cross a cube, play a short spot-the-mistake game, tap a sample class board, and register interest in the spring 2027 Calculus pilot or join a product waitlist. One warm cream page with rounded white panels in red and yellow, joined by an ant’s dotted trail.">
 <meta name="description" content="TinkerPRACTICE helps teachers create personalized practice pathways for college math students. Apply for the spring 2027 Calculus pilot by January 20.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fcf4e6">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TinkerPRACTICE">
+<meta property="og:title" content="See the wrong turn behind the wrong answer">
+<meta property="og:description" content="TinkerPRACTICE helps teachers create personalized practice pathways for college math students. Apply for the spring 2027 Calculus pilot by January 20.">
+<!-- BEFORE PUBLISHING: replace YOUR-SITE-ADDRESS below with the live site's address, such as www.example.com -->
+<meta property="og:image" content="https://YOUR-SITE-ADDRESS/share-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TinkerPRACTICE: See the wrong turn behind the wrong answer. An ant at corner A of a cube, with a path to corner B.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -391,8 +404,8 @@ function trail(){
 }
 addEventListener('scroll',trail,{passive:true});addEventListener('resize',trail);trail();
 
-/* Both forms are saved by Netlify Forms once the site is live there */
-const preview=!!window.claude||!/^https?:$/.test(location.protocol)||/claude|anthropic|localhost|127\.0/.test(location.hostname);
+/* Both forms are saved by Netlify Forms on the live site. Local copies never send anything */
+const preview=!/^https?:$/.test(location.protocol)||/^(localhost|127\.\d+\.\d+\.\d+|\[::1\])$/.test(location.hostname);
 function wire(form,head,text){
   const msg=form.querySelector('.msg'),b=form.querySelector('button');
   form.onsubmit=async e=>{
@@ -418,6 +431,5 @@ if(Date.now()>=Date.parse('2027-01-21T00:00:00-08:00')){
 }
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
