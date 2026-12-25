@@ -1,0 +1,11 @@
+# Mac system files
+.DS_Store
+
+# Secrets
+.env
+.env.*
+
+# Installed packages and build output
+node_modules/
+dist/
+.netlify/
