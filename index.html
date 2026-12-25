@@ -6,9 +6,11 @@
 <meta name="claude:search" content="Landing page and pilot sign-up for TinkerPRACTICE, a practice tool for college math that finds the misconception behind a wrong answer. Visitors help an ant cross a cube, play a short spot-the-mistake game, tap a sample class board, and register interest in the spring 2027 Calculus pilot or join a product waitlist. One warm cream page with rounded white panels in red and yellow, joined by an ant’s dotted trail.">
 <meta name="description" content="TinkerPRACTICE helps teachers create personalized practice pathways for college math students. Apply for the spring 2027 Calculus pilot by January 20.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@700&display=swap">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(fonts/inter.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(fonts/poppins-700.woff2) format("woff2")}
 :root{color-scheme:light;--red:#c21f2f;--deep:#9c1423;--yel:#ffc845;--pale:#fff7e3;--bg:#fcf4e6;--ink:#241013;--night:#260c11;--soft:#6d5356;--line:#ece2d3;--edge:#8f7b63}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
@@ -89,7 +91,7 @@ nav .go{min-height:44px;padding:0 22px;display:none}.on nav .go{display:inline-f
       <h2>Each side is 1. What’s the ant’s shortest path from A to B?</h2>
       <svg id="cube" viewBox="0 0 400 350" tabindex="0" role="slider" aria-label="Where the ant crosses the edge of a cube with sides of 1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></svg>
       <div class="opts" id="opts"><button aria-pressed="false">√3</button><button aria-pressed="false">1 + √2</button><button class="ok" aria-pressed="false">√5</button></div>
-      <div class="under"><p id="say" aria-live="polite"></p><button id="flat" aria-pressed="false" hidden>Unfold</button></div>
+      <div class="under"><p id="say" aria-live="polite">Take a guess, or drag across the cube.</p><button id="flat" aria-pressed="false" hidden>Unfold</button></div>
     </div>
   </div>
   <p class="by">Developed by YouLEAD Academy, with WestEd as independent research partner. <a href="https://ies.ed.gov/use-work/awards/tinkerpractice-using-adaptive-misconception-detection-and-contrastive-practice-support-students-and">Supported by IES</a>.</p>
@@ -247,7 +249,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-
 </style>
 <div class="wrap"><section class="after" id="questions">
   <h2>Questions instructors ask</h2>
-  <div class="qs"><details open><summary>Who can apply?</summary><p>Calculus instructors and department heads, anywhere in the US. Community colleges are especially welcome.</p></details><details><summary>How much time does it take?</summary><p>About 2 hours a week for 2 to 6 weeks.</p></details><details><summary>Are instructors compensated?</summary><p>Yes. Participating instructors are compensated.</p></details><details><summary>How would my class use it?</summary><p>In class, you work through an example with gaps together, then vary one feature and see what changes. After class, students practice on their own for revision, homework or self-study.</p></details><details><summary>Does the form sign me up?</summary><p>No. It is an interest form and doesn’t enroll you in the pilot. We’ll be in touch by email.</p></details><details><summary>What if I can’t join this spring?</summary><p><a href="#waitlist">Join the waitlist</a> and we’ll email you when the finished product is ready to try.</p></details></div>
+  <div class="qs"><details open><summary>How would my class use it?</summary><p>In class, you work through an example with gaps together, then vary one feature and see what changes. After class, students practice on their own for revision, homework or self-study.</p></details><details><summary>Who can apply?</summary><p>Calculus instructors and department heads, anywhere in the US. Community colleges are especially welcome.</p></details><details><summary>How much time does it take?</summary><p>About 2 hours a week for 2 to 6 weeks.</p></details><details><summary>Are instructors compensated?</summary><p>Yes. Participating instructors are compensated.</p></details><details><summary>Does the form sign me up?</summary><p>No. It is an interest form and doesn’t enroll you in the pilot. We’ll be in touch by email.</p></details><details><summary>What if I can’t join this spring?</summary><p><a href="#waitlist">Join the waitlist</a> and we’ll email you when the finished product is ready to try.</p></details></div>
   <div class="panel wl" id="waitlist"><div><h2>Try it when it’s ready</h2><p>Not teaching this spring, or just curious? Join the waitlist and we’ll email you when the finished product is ready to try.</p></div>
   <form id="news" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="website">
     <input type="hidden" name="form-name" value="waitlist">
@@ -293,7 +295,7 @@ function draw(){
   $('flat').hidden=mode!='path';
   $('cube').innerHTML=`<g id="cg" transform="translate(200 175) scale(${k}) translate(-200 -175)">`+
     (t<.98?poly([G,H,B,C],'#e3a51c',1-t):'')+poly([D,C,B,E],'#fff3d2')+poly([A,G,C,D],'#fff')+
-    (mode=='tunnel'?line([A,B],'stroke-dasharray="2 13"'):mode?line([A,M,B]):'')+dot(A,'A',-26)+dot(B,'B',26)+
+    (mode=='tunnel'?line([A,B],'stroke-dasharray="2 13"'):mode?line([A,M,B]):'')+dot(A,'A',-36)+dot(B,'B',36)+
     (mode=='path'?`<circle cx="${M[0]}" cy="${M[1]}" r="12" fill="#fff" stroke="#c21f2f" stroke-width="5"/>`:'')+
     `<g class="${walking?'walk':''}" transform="translate(${P}) rotate(${ang})"><use href="#ant" x="-26" y="-18" width="52" height="36"/></g></g>`;
 }
@@ -383,9 +385,9 @@ let still=0;
 function trail(){
   $('bar').classList.toggle('on',scrollY>innerHeight*.6);
   $('line').style.bottom=$('apply').offsetHeight-8+'px';
-  const q=$('line').getBoundingClientRect(),end=q.height,y=Math.max(46,Math.min(end,innerHeight*.45-q.top));
-  $('walker').style.top=y+'px';$('done').style.height=y+'px';
-  if(!calm&&y>46&&y<end){$('walker').classList.add('walk');clearTimeout(still);still=setTimeout(()=>$('walker').classList.remove('walk'),160)}
+  const q=$('line').getBoundingClientRect(),end=q.height,stop=end+52,y=Math.max(46,Math.min(stop,innerHeight*.45-q.top));
+  $('walker').style.top=y+'px';$('done').style.height=Math.min(y,end)+'px';
+  if(!calm&&y>46&&y<stop){$('walker').classList.add('walk');clearTimeout(still);still=setTimeout(()=>$('walker').classList.remove('walk'),160)}
 }
 addEventListener('scroll',trail,{passive:true});addEventListener('resize',trail);trail();
 
