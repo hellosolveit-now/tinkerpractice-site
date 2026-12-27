@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>TinkerPRACTICE</title>
-<meta name="description" content="TinkerPRACTICE helps teachers create personalized practice pathways for college math students. Apply for the spring 2027 Calculus pilot by January 20.">
+<meta name="description" content="TinkerPRACTICE helps instructors create personalized practice pathways for college math students. Apply for the Spring 2027 Calculus pilot by January 20.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fcf4e6">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -11,12 +11,12 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TinkerPRACTICE">
-<meta property="og:title" content="See the wrong turn behind the wrong answer">
-<meta property="og:description" content="TinkerPRACTICE helps teachers create personalized practice pathways for college math students. Apply for the spring 2027 Calculus pilot by January 20.">
+<meta property="og:title" content="Practice designed to uncover misconceptions.">
+<meta property="og:description" content="TinkerPRACTICE helps instructors create personalized practice pathways for college math students. Apply for the Spring 2027 Calculus pilot by January 20.">
 <meta property="og:image" content="https://www.tinkerpractice.com/share-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="TinkerPRACTICE: See the wrong turn behind the wrong answer. An ant at corner A of a cube, with a path to corner B.">
+<meta property="og:image:alt" content="TinkerPRACTICE: Practice designed to uncover misconceptions. An ant at corner A of a cube, with a path to corner B.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -83,28 +83,30 @@ nav .go{min-height:44px;padding:0 22px;display:none}.on nav .go{display:inline-f
 @keyframes lg{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
 .walk .lg{animation:lg .14s linear infinite alternate}.walk .b{animation-direction:alternate-reverse}
 .bit{position:fixed;z-index:9;pointer-events:none;font-weight:600;font-size:26px;line-height:1}
+@media(max-width:340px){h1{font-size:37px}}
+.logo sup,.tp sup{font:600 .55em/0 Inter,Arial,sans-serif;vertical-align:.75em;margin-left:.1em}
 .by{margin-top:18px;padding-top:18px;border-top:1px solid #e8d9bf;font-weight:500;font-size:16px;line-height:1.5;max-width:46ch}
 @media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}}
 </style>
-<div class="bar" id="bar"><nav aria-label="Main"><a class="logo" href="#top">Tinker<b>PRACTICE</b></a>
+<div class="bar" id="bar"><nav aria-label="Main"><a class="logo" href="#top">Tinker<b>PRACTICE</b><sup>™</sup></a>
   <div><a href="#how">How it works</a><a href="#why">Why it works</a><a href="#questions">Questions</a><a href="#waitlist">Waitlist</a></div>
   <a class="go apply" href="#apply"><span>Apply<span class="rest"> for the pilot</span></span></a></nav></div>
 <header class="hero" id="top">
   <div class="in">
     <div>
-      <h1>See the wrong turn behind the wrong answer</h1>
-      <p class="lead">Helping teachers create personalized practice pathways for college math students.</p>
+      <h1>Practice designed to uncover misconceptions.</h1>
+      <p class="lead">Helping instructors create personalized practice pathways for college math students.</p>
       <p class="btns"><a class="go apply" href="#apply">Apply for the pilot <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h15M10.500 1.500 16 7l-5.500 5.500"/></svg></a></p>
-      <p class="eye" id="call">Calculus, spring 2027. Apply by January 20.</p>
+      <p class="eye" id="call">Calculus, Spring 2027. Apply by January 20.</p>
       <div id="offer"><ul class="ticks offer"><li>Participating instructors are compensated</li><li>About 2 hours a week for 2 to 6 weeks</li></ul>
       <p class="alt">Not teaching this spring? <a href="#waitlist">Join the waitlist</a></p></div>
       <p class="by">Developed by YouLEAD Academy, with WestEd as independent research partner. Supported by ED/IES.</p>
     </div>
     <div class="panel puz">
-      <h2>Each side is 1. What’s the ant’s shortest path from A to B?</h2>
+      <h2>Each side is 1 unit. What’s the ant’s shortest path from A to B?</h2>
       <svg id="cube" viewBox="0 0 400 350" tabindex="0" role="slider" aria-label="Where the ant crosses the edge of a cube with sides of 1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></svg>
       <div class="opts" id="opts"><button aria-pressed="false">√3</button><button aria-pressed="false">1 + √2</button><button class="ok" aria-pressed="false">√5</button></div>
-      <div class="under"><p id="say" aria-live="polite">Take a guess, or drag across the cube.</p><button id="flat" aria-pressed="false" hidden>Unfold</button></div>
+      <div class="under"><p id="say" aria-live="polite">Take a guess, or drag across the cube.</p><button id="flat" aria-pressed="false" hidden>Flatten</button></div>
     </div>
   </div>
 </header>
@@ -153,12 +155,12 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--red);cursor
   <div id="line" aria-hidden="true"><i id="done"></i><svg id="walker"><use href="#ant" width="46" height="33"/></svg></div>
 
   <section class="stop start" data-n="A" id="how">
-    <h2>Follow one wrong answer to your next class</h2>
-    <p class="lead">A student writes <span class="sum">(3 + x)² = 9 + x²</span>. Here is what <span class="tp">Tinker<b>PRACTICE</b></span> does with it.</p>
+    <h2>Follow up on misconceptions in your next class</h2>
+    <p class="lead">A student writes <span class="sum">(3 + x)² = 9 + x²</span>. Here is what <span class="tp">Tinker<b>PRACTICE</b><sup>™</sup></span> does with it.</p>
   </section>
 
   <section class="stop two" data-n="1">
-    <div><h2>Find the wrong turn</h2>
+    <div><h2>Discover the wrong turn</h2>
       <p class="lead">Students show their work. The diagnostic engine traces where it went off course and names the misconception. The same problem can go wrong in different ways, so try it yourself.</p></div>
     <div class="panel white game">
       <p class="ask" id="ask">A student expands (3 + x)²</p>
@@ -202,7 +204,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--red);cursor
   <section class="stop" data-n="✓" id="why">
     <h2>Why each step works</h2>
     <div class="panel white facts">
-      <div><h3>Find the wrong turn</h3><p>In middle school science, teachers who could predict their students’ common wrong answers saw larger learning gains.</p><p class="note"><a href="https://psycnet.apa.org/record/2013-34428-006">Sadler et al., 2013</a></p></div>
+      <div><h3>Discover the wrong turn</h3><p>In middle school science, teachers who could predict their students’ common wrong answers saw larger learning gains.</p><p class="note"><a href="https://psycnet.apa.org/record/2013-34428-006">Sadler et al., 2013</a></p></div>
       <div><h3>Practice the difference</h3><p>In one online course, extra practice was linked to about six times the learning benefit of extra reading or video.</p><p class="note"><a href="https://doi.org/10.1145/2724660.2724681">Koedinger et al., 2015</a></p></div>
       <div><h3>Bring it back to class</h3><p>Feedback on the task and on how a student approached it is central to our design.</p><p class="note"><a href="https://journals.sagepub.com/doi/abs/10.3102/003465430298487">Hattie &amp; Timperley, 2007</a></p></div>
     </div>
@@ -220,7 +222,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--red);cursor
   </style>
   <section class="stop end two" data-n="B" id="apply">
     <div><h2>Now, your Calculus class</h2>
-      <p class="lead">We’re choosing a small group of instructors for the spring 2027 pilot. Community colleges are especially welcome.</p>
+      <p class="lead">We’re choosing a small group of instructors for the Spring 2027 pilot. Community colleges are especially welcome.</p>
       <ul class="ticks"><li>Calculus instructors and department heads, anywhere in the US</li><li>About 2 hours a week for 2 to 6 weeks</li><li>Participating instructors are compensated</li><li>Apply by Wednesday, January 20, 2027</li></ul></div>
     <div class="panel white" id="card">
       <div id="pilot"><iframe class="gform" src="https://docs.google.com/forms/d/e/1FAIpQLSdra3MEdQrh5M70wOyU4s1hOCOkbWc-K4t278bAUydZyuKNuQ/viewform?embedded=true" title="Pilot application form" loading="lazy"></iframe>
@@ -300,7 +302,7 @@ async function play(...steps){
 }
 const say=x=>$('say').textContent=x,btn=[...$('opts').children],press=i=>btn.forEach((c,j)=>c.setAttribute('aria-pressed',j==i));
 const len=()=>Math.hypot(1,u)+Math.hypot(1,1-u);
-const fold=to=>{const a=t;$('flat').textContent=to?'Fold':'Unfold';$('flat').setAttribute('aria-pressed',!!to);return [a==to?1:650,p=>t=a+(to-a)*(1-(1-p)**3)]};
+const fold=to=>{const a=t;$('flat').textContent=to?'Unflatten':'Flatten';$('flat').setAttribute('aria-pressed',!!to);return [a==to?1:650,p=>t=a+(to-a)*(1-(1-p)**3)]};
 const walk=(ms=1500)=>[ms,p=>{w=p;walking=p<1}];
 function val(){$('cube').setAttribute('aria-valuenow',Math.round(u*100));$('cube').setAttribute('aria-valuetext','Path length '+len().toFixed(2))}
 btn[0].onclick=()=>{press(0);mode='tunnel';w=0;say('Ants can’t tunnel! Straight-line distance isn’t surface distance.');play(fold(0),[900,p=>{w=.24*Math.abs(Math.sin(p*9.42))*(1-p*.4);walking=p<1}],[1,()=>w=0])};
@@ -392,7 +394,7 @@ for(const t of ['pointerover','touchstart','focusin','click'])addEventListener(t
 
 /* Applications close at the end of January 20, 2027, Pacific time */
 if(Date.now()>=Date.parse('2027-01-21T00:00:00-08:00')){
-  $('call').textContent='Applications for the spring 2027 pilot have closed.';$('offer').remove();
+  $('call').textContent='Applications for the Spring 2027 pilot have closed.';$('offer').remove();
   document.querySelectorAll('a.apply').forEach(a=>{a.textContent='Join the waitlist';a.href='#waitlist'});
   $('pilot').replaceWith(mk('p','Applications closed on January 20, 2027. You can still join the waitlist below.'));
 }
