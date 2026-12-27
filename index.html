@@ -244,8 +244,11 @@ summary{list-style:none;cursor:pointer;display:flex;justify-content:space-betwee
 summary::after{content:"";flex:none;width:16px;height:16px;background:linear-gradient(var(--red) 0 0) center/16px 2px no-repeat,linear-gradient(var(--red) 0 0) center/2px 16px no-repeat}[open] summary::after{background:linear-gradient(var(--red) 0 0) center/16px 2px no-repeat}
 details p{padding:0 24px 20px}
 .wl{background:var(--yel);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(28px,5vw,64px);align-items:center;margin-top:clamp(28px,4vw,48px)}.wl p{margin-top:10px}
-#news .gform{height:520px}#news .note{margin-top:12px;color:var(--ink)}
-@media(max-width:860px){.qs{columns:1}.wl{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){#news .gform{height:590px}}
+#news{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 12px;align-items:end}
+#news input{font:400 16px Inter,Arial,sans-serif;height:54px;width:100%;border:1px solid #7a5a12;border-radius:999px;background:#fff;color:var(--ink);padding:0 22px}
+#news .hp{position:absolute;left:-9999px}#news .msg{grid-column:1/-1;margin:0;font-weight:500}#news .msg:empty{display:none}#news .msg a{color:var(--ink)}
+.joined h3{font-size:24px}
+@media(max-width:860px){.qs{columns:1}.wl{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){#news{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--night);color:#fff;padding:clamp(40px,5vw,60px) max(5vw,20px)}
 footer .in{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}footer address{font-style:normal;font-size:16px;color:#f0dfd6}footer p{font-size:16px}footer a:not(.logo){color:#ffdf9a}
 </style>
@@ -253,8 +256,12 @@ footer .in{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-
   <h2>Questions instructors ask</h2>
   <div class="qs"><details open><summary>How would my class use it?</summary><p>In class, you work through an example with gaps together, then vary one feature and see what changes. After class, students practice on their own for revision, homework or self-study.</p></details><details><summary>Who can apply?</summary><p>Calculus instructors and department heads, anywhere in the US. Community colleges are especially welcome.</p></details><details><summary>How much time does it take?</summary><p>About 2 hours a week for 2 to 6 weeks.</p></details><details><summary>Are instructors compensated?</summary><p>Yes. Participating instructors are compensated.</p></details><details><summary>Does the form sign me up?</summary><p>No. It is an interest form and doesn’t enroll you in the pilot. We’ll be in touch by email.</p></details><details><summary>What if I can’t join this spring?</summary><p><a href="#waitlist">Join the waitlist</a> and we’ll email you when the finished product is ready to try.</p></details></div>
   <div class="panel wl" id="waitlist"><div><h2>Try it when it’s ready</h2><p>Not teaching this spring, or just curious? Join the waitlist and we’ll email you when the finished product is ready to try.</p></div>
-  <div id="news"><iframe class="gform" src="https://docs.google.com/forms/d/e/1FAIpQLSe_mVy4MeaYOuC2w9T-yBGmJPU0Pgumq6AFMAPXlNYjEeZazg/viewform?embedded=true" title="Waitlist form" loading="lazy"></iframe>
-    <p class="note">Form not showing? <a href="https://docs.google.com/forms/d/e/1FAIpQLSe_mVy4MeaYOuC2w9T-yBGmJPU0Pgumq6AFMAPXlNYjEeZazg/viewform" target="_blank" rel="noopener">Open it in a new tab</a></p></div></div>
+  <form id="news" action="https://docs.google.com/forms/d/e/1FAIpQLSe_mVy4MeaYOuC2w9T-yBGmJPU0Pgumq6AFMAPXlNYjEeZazg/formResponse" method="POST" target="_blank">
+    <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+    <label>Email<input id="n-email" name="emailAddress" type="email" autocomplete="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="Enter a full email address, like name@college.edu" required></label>
+    <button class="go">Join the waitlist</button>
+    <p class="msg" role="status"></p>
+  </form></div>
 </section></div>
 </main>
 <footer><div class="in"><span class="logo">Tinker<b>PRACTICE</b></span>
@@ -388,14 +395,32 @@ function trail(){
 }
 addEventListener('scroll',trail,{passive:true});addEventListener('resize',trail);trail();
 
-/* Both forms are Google Forms. A second load means the form was sent, so shrink it and show its thank-you message */
+/* The pilot form is an embedded Google Form. A second load means the form was sent, so shrink it and show its thank-you message */
 document.querySelectorAll('.gform').forEach(f=>{let n=0;f.addEventListener('load',()=>{if(++n<2)return;f.style.height='300px';f.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})})});
 
-/* Google sets cookies as soon as a form loads, so fetch each one only when a visitor heads for it: about two screens away, or on reaching for a link to it */
+/* Google sets cookies as soon as that form loads, so fetch it only when a visitor heads for it: about two screens away, or on reaching for a link to it */
 {const get=f=>f.loading='eager',near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){get(e.target);near.unobserve(e.target)}}),{rootMargin:'200% 0px'});
 document.querySelectorAll('.gform').forEach(f=>near.observe(f));
 for(const t of ['pointerover','touchstart','focusin','click'])addEventListener(t,e=>{
-  const a=e.target.closest?.('a[href="#apply"],a[href="#waitlist"]'),f=a&&document.querySelector(a.hash+' .gform');if(f)get(f)},{passive:true})}
+  const a=e.target.closest?.('a[href="#apply"]'),f=a&&document.querySelector(a.hash+' .gform');if(f)get(f)},{passive:true})}
+
+/* The waitlist form is our own, and saves each email to the "TinkerPRACTICE waitlist" Google Form.
+   Google doesn't let the page read its reply, so only a failed connection can be reported here. Local copies never send anything */
+$('news').onsubmit=async e=>{
+  e.preventDefault();
+  const f=e.target,msg=f.querySelector('.msg'),b=f.querySelector('button'),local=!/^https?:$/.test(location.protocol)||/^(localhost|127\.\d+\.\d+\.\d+|\[::1\])$/.test(location.hostname);
+  b.disabled=true;msg.textContent='Sending…';
+  try{
+    if(f.website.value)throw 0;
+    if(!local)await fetch(f.action,{method:'POST',mode:'no-cors',credentials:'omit',body:new URLSearchParams({emailAddress:f.emailAddress.value.trim()})});
+    const d=mk('div','','joined');d.tabIndex=-1;
+    d.append(mk('h3','You’re on the list.'),mk('p',local?'This is a preview, so nothing was sent or saved.':'We’ll email you when TinkerPRACTICE is ready to try.'));
+    f.replaceWith(d);d.focus();
+  }catch{
+    const a=mk('a','use this form instead');a.href=f.action.replace('formResponse','viewform');a.target='_blank';a.rel='noopener';
+    msg.replaceChildren('That didn’t go through. Please try again, or ',a,'.');b.disabled=false;
+  }
+};
 
 /* Applications close at the end of January 20, 2027, Pacific time */
 if(Date.now()>=Date.parse('2027-01-21T00:00:00-08:00')){
