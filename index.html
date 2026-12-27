@@ -179,7 +179,7 @@ button{font:600 16px Inter,Arial,sans-serif;color:var(--ink);cursor:pointer;bord
 .ticks li{position:relative;padding-left:44px;line-height:1.5}
 .ticks li::before{content:"";position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='white' stroke-width='2.200' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.500 14.500l3.700 3.700 7.300-7.700'/%3E%3C/svg%3E")}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}footer :focus-visible{outline-color:#fff}
-.note a,footer a{padding:8px 0}
+.note a,footer a{display:inline-block;padding:10px 0}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -204,7 +204,7 @@ h1 mark::before{inset:.1em -.12em -.02em -.13em;background-image:url("data:image
 h1 u::before{left:-.08em;right:-.14em;top:.98em;height:.24em;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 24' preserveAspectRatio='none' fill='none' stroke='%23c21f2f' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9C30 4 64 3 96 5 68 8 44 11 21 17c22-3 42-4 61-3' stroke-width='5.500'/%3E%3C/svg%3E")}
 h1 em{font-style:normal;color:var(--red)}
 .hero .lead{font-size:20px;max-width:34ch;margin-top:24px}
-.hero .in{min-height:min(620px,calc(100vh - 150px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;padding-top:clamp(16px,3vw,40px)}
+.hero .in{min-height:min(620px,calc(100vh - 150px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,2.4vw,34px) clamp(32px,5vw,72px);align-items:center;padding-top:clamp(16px,3vw,40px)}
 .eye{font-weight:600;margin-top:18px;text-wrap:balance}
 .offer{margin-top:14px;gap:10px}.offer li{font-size:16px;padding-left:38px}.offer li::before{width:24px;height:24px;top:0;background-size:contain}
 .alt{font-size:16px;color:var(--soft);margin-top:14px}.alt a{display:inline-block;padding:10px 0;color:var(--ink)}
@@ -221,7 +221,11 @@ h1 em{font-style:normal;color:var(--red)}
 .bit{position:fixed;z-index:9;pointer-events:none;font-weight:600;font-size:26px;line-height:1}
 @media(max-width:340px){h1{font-size:37px}}
 .logo sup,.tp sup{font:600 .55em/0 Inter,Arial,sans-serif;vertical-align:.75em;margin-left:.1em}
-.by{margin-top:18px;padding-top:18px;border-top:1px solid #e8d9bf;font-weight:500;font-size:16px;line-height:1.5;max-width:46ch}
+/* Who is behind it: a strip under both columns, and above the puzzle on phones */
+.by{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:16px 32px;border-top:1px solid #e8d9bf;border-bottom:1px solid #e8d9bf;padding:24px 0}
+.by li{display:grid;gap:4px;line-height:1.3}.by span{font-size:16px;color:var(--soft)}.by b{font-weight:600;font-size:24px;letter-spacing:-.01em}
+@media(max-width:860px){.by{order:1}.puz{order:2}}
+@media(max-width:600px){.by{grid-template-columns:minmax(0,1fr);gap:10px;padding:18px 0}.by li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px}.by b{font-size:18px}#s1 text,#s2 text{font-size:34px;transform:translateY(4px)}}
 @media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="bar" id="bar"><nav aria-label="Main"><a class="logo" href="#top">Tinker<b>PRACTICE</b><sup>™</sup></a>
@@ -236,7 +240,6 @@ h1 em{font-style:normal;color:var(--red)}
       <p class="eye" id="call">Calculus, Spring 2027. Apply by January 20.</p>
       <div id="offer"><ul class="ticks offer"><li>Participating instructors are compensated</li><li>About 2 hours a week for 2 to 6 weeks</li></ul>
       <p class="alt">Not teaching this spring? <a href="#waitlist">Join the waitlist</a></p></div>
-      <p class="by">Developed by YouLEAD Academy, with WestEd as independent research partner. Supported by ED/IES.</p>
     </div>
     <div class="panel puz">
       <h2>Each side is 1 unit. What’s the ant’s shortest path from A to B?</h2>
@@ -244,6 +247,11 @@ h1 em{font-style:normal;color:var(--red)}
       <div class="opts" id="opts"><button aria-pressed="false">√3</button><button aria-pressed="false">1 + √2</button><button class="ok" aria-pressed="false">√5</button></div>
       <div class="under"><p id="say" aria-live="polite">Take a guess, or drag across the cube.</p><button id="flat" aria-pressed="false" hidden>Flatten</button></div>
     </div>
+    <ul class="by" aria-label="Who is behind TinkerPRACTICE">
+      <li><span>Developed by</span> <b>YouLEAD Academy</b></li>
+      <li><span>Independent research partner</span> <b>WestEd</b></li>
+      <li><span>Supported by</span> <b>ED/IES</b></li>
+    </ul>
   </div>
 </header>
 
@@ -327,7 +335,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--red);cursor
       <p class="lead">You review, curate and assign the practice pathways your students get.</p></div>
     <div class="panel white">
       <div class="count"><div id="left"></div><p id="need" aria-live="polite"></p></div>
-      <div id="rows"></div><p class="key"><span><i style="background:var(--red);color:#fff" aria-hidden="true">!</i>Stuck</span><span><i style="background:var(--yel);color:var(--ink)" aria-hidden="true">✓</i>Fixed it in practice</span><span><i style="box-shadow:inset 0 0 0 2px var(--red);color:var(--red)" aria-hidden="true">→</i>Practice sent</span><span>Sample class</span></p>
+      <div id="rows"></div><p class="key"><span><i style="background:var(--red);color:#fff" aria-hidden="true">!</i>Stuck</span><span><i style="background:var(--yel);color:var(--ink)" aria-hidden="true">✓</i>Fixed it in practice</span><span><i style="box-shadow:inset 0 0 0 2px var(--red);color:var(--red)" aria-hidden="true">→</i>Practice sent</span></p><p class="key">Sample class</p>
     </div>
   </section>
 
@@ -360,7 +368,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--red);cursor
   textarea{height:104px;padding:12px 16px;line-height:1.5;resize:vertical}
   .wide{grid-column:1/-1}.hp{position:absolute;left:-9999px}.msg{font-weight:500}.msg:empty{display:none}.msg a{color:var(--ink)}.opt{font-weight:400;color:var(--soft)}
   #pilot h3,.joined h3{font-size:24px;margin-bottom:6px}.joined p{text-wrap:pretty}.joined p+p{margin-top:12px}.joined a{color:var(--ink)}#card .note{margin-top:16px}#pilot .note{margin-top:0}
-  @media(min-width:861px){.end>div:first-child{position:sticky;top:110px}}
+  @media(min-width:861px){.end>div:first-child{position:sticky;top:110px}.wl>div:first-child{position:sticky;top:110px;align-self:start}}
   .end{padding-bottom:clamp(56px,7vw,96px)}
   @media(max-width:860px){#card{margin-left:calc(-1*clamp(40px,8vw,104px))}}
   @media(max-width:520px){#card{padding:22px 18px}#pilot,fieldset{grid-template-columns:minmax(0,1fr)}}
