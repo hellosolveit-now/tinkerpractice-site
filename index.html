@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>TinkerPRACTICE™: Math practice designed to uncover misconceptions</title>
+<title>TinkerPRACTICE™: Math practice designed to uncover and fix misconceptions</title>
 <meta name="description" content="TinkerPRACTICE™ helps instructors create personalized practice pathways for college math students. Apply for the Spring 2027 Calculus pilot by January 20.">
 <link rel="canonical" href="https://www.tinkerpractice.com/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -13,12 +13,12 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.tinkerpractice.com/">
 <meta property="og:site_name" content="TinkerPRACTICE™">
-<meta property="og:title" content="Practice designed to uncover misconceptions.">
+<meta property="og:title" content="Math practice designed to uncover and fix misconceptions.">
 <meta property="og:description" content="TinkerPRACTICE™ helps instructors create personalized practice pathways for college math students. Apply for the Spring 2027 Calculus pilot by January 20.">
 <meta property="og:image" content="https://www.tinkerpractice.com/share-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="TinkerPRACTICE™: Practice designed to uncover misconceptions. An ant at corner A of a cube, with a path to corner B.">
+<meta property="og:image:alt" content="TinkerPRACTICE™: Math practice designed to uncover and fix misconceptions. An ant at corner A of a cube, with a path to corner B.">
 <meta name="twitter:card" content="summary_large_image">
 <!-- Facts for search engines and AI assistants. Keep them the same as the page text -->
 <script type="application/ld+json">
@@ -86,7 +86,7 @@
    ],
    "@id": "https://www.tinkerpractice.com/#page",
    "url": "https://www.tinkerpractice.com/",
-   "name": "TinkerPRACTICE™: Math practice designed to uncover misconceptions",
+   "name": "TinkerPRACTICE™: Math practice designed to uncover and fix misconceptions",
    "description": "TinkerPRACTICE™ helps instructors create personalized practice pathways for college math students. Apply for the Spring 2027 Calculus pilot by January 20.",
    "isPartOf": {
     "@id": "https://www.tinkerpractice.com/#site"
@@ -168,7 +168,7 @@ a{color:inherit;text-underline-offset:3px}
 .pale{background:var(--pale)}
 .note{font-size:16px;line-height:1.5;color:var(--soft)}
 .logo,.tp{font-family:Poppins,Inter,sans-serif;font-weight:700;letter-spacing:-.02em;color:#fff;background:var(--red);white-space:nowrap;text-decoration:none}
-.logo{font-size:21px;border-radius:999px;padding:9px 18px}.tp{border-radius:.3em;padding:.08em .32em}
+.logo{font-size:21px;border-radius:999px;padding:9px 18px}.tp{font-size:max(1em,19px);border-radius:.3em;padding:.08em .32em}/* Yellow on red needs 19px or more to be readable */
 .logo b,.tp b{color:var(--yel)}
 button{font:600 16px Inter,Arial,sans-serif;color:var(--ink);cursor:pointer;border:0;min-height:50px;border-radius:999px}
 .go{background:var(--red);color:#fff;font-weight:600;font-size:16px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 28px;border-radius:999px;transition:background .15s,transform .15s}
@@ -194,9 +194,14 @@ button{font:600 16px Inter,Arial,sans-serif;color:var(--ink);cursor:pointer;bord
 nav{max-width:1180px;margin:auto;height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
 nav div{display:flex;gap:clamp(16px,3vw,40px);margin-left:auto}nav div a{text-decoration:none;font-size:16px;padding:10px 0;white-space:nowrap}nav div a:hover{text-decoration:underline}
 nav .go{min-height:44px;padding:0 22px;display:none}.on nav .go{display:inline-flex}
-@media(max-width:760px){nav{height:66px;gap:12px}nav .logo{font-size:18px;padding:8px 14px}nav .go{display:inline-flex;padding:0 16px;font-size:15px}nav div{display:none}}
+@media(max-width:760px){nav{height:66px;gap:12px}nav .logo{font-size:19px;padding:8px 14px}nav .go{display:inline-flex;padding:0 16px;font-size:15px}nav div{display:none}}
 @media(max-width:440px){nav .rest{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 .hero{padding:0 max(5vw,20px) clamp(56px,7vw,96px)}
+h1{position:relative;z-index:0}h1 span{white-space:nowrap}h1 mark,h1 u{position:relative;color:inherit;background:none;text-decoration:none}
+/* Marks drawn by hand: a yellow highlighter on "uncover", a red pen under "fix" */
+h1 mark::before,h1 u::before{content:"";position:absolute;z-index:-1;background:center/100% 100% no-repeat}
+h1 mark::before{inset:.1em -.12em -.02em -.13em;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 70' preserveAspectRatio='none'%3E%3Cpath d='M9 13C50 6 104 10 150 6c30-2 58-2 82 1 4 1 3 5 1 8 4 2 5 6 2 10 3 4 3 8 0 12 2 5 1 9-2 13 1 6-1 10-7 10C176 58 128 57 84 61c-28 2-52 3-73 1-6-1-7-5-4-9-4-3-5-7-2-11-3-4-3-8 0-12-3-6-2-15 4-17z' fill='%23ffc845'/%3E%3C/svg%3E")}
+h1 u::before{left:-.08em;right:-.14em;top:.98em;height:.24em;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 24' preserveAspectRatio='none' fill='none' stroke='%23c21f2f' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9C30 4 64 3 96 5 68 8 44 11 21 17c22-3 42-4 61-3' stroke-width='5.500'/%3E%3C/svg%3E")}
 h1 em{font-style:normal;color:var(--red)}
 .hero .lead{font-size:20px;max-width:34ch;margin-top:24px}
 .hero .in{min-height:min(620px,calc(100vh - 150px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;padding-top:clamp(16px,3vw,40px)}
@@ -225,7 +230,7 @@ h1 em{font-style:normal;color:var(--red)}
 <header class="hero" id="top">
   <div class="in">
     <div>
-      <h1>Practice designed to uncover <em>misconceptions.</em></h1>
+      <h1>Math practice designed to <mark>uncover</mark> <span>and <u>fix</u></span> <em>misconceptions.</em></h1>
       <p class="lead">Helping instructors create personalized practice pathways for college math students.</p>
       <p class="btns"><a class="go apply" href="#apply">Apply for the pilot <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h15M10.500 1.500 16 7l-5.500 5.500"/></svg></a></p>
       <p class="eye" id="call">Calculus, Spring 2027. Apply by January 20.</p>
