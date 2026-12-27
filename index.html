@@ -116,7 +116,7 @@ h1 em{font-style:normal;color:var(--red)}
 <style>
 .story{position:relative;max-width:1180px;margin:auto;padding-left:clamp(40px,8vw,104px)}
 .wrap{padding:0 max(5vw,20px)}
-#line{position:absolute;left:clamp(12px,2.200vw,27px);top:14px;bottom:0;width:4px;margin-left:-2px;background:radial-gradient(circle,#d9c39a 1.900px,transparent 2.500px) 50% 0/4px 14px repeat-y}
+#line{position:absolute;left:clamp(12px,2.200vw,27px);top:14px;bottom:0;width:4px;margin-left:-2px;background:radial-gradient(circle,#c4a05c 1.900px,transparent 2.500px) 50% 0/4px 14px repeat-y}
 #done{position:absolute;inset:0 0 auto;height:0;border-radius:4px;background:var(--red)}
 #walker{position:absolute;left:50%;top:0;width:46px;height:33px;margin:-16px 0 0 -23px;overflow:visible;transform:rotate(90deg);z-index:3}
 .stop{position:relative;padding-bottom:clamp(72px,9vw,128px)}
@@ -200,6 +200,10 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--red);cursor
   .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:32px;padding:clamp(24px,3vw,40px) 0}
   .facts>div{padding:0 clamp(20px,2.500vw,36px)}.facts>div+div{border-left:1px solid var(--line)}.facts h3{margin-bottom:8px}.facts .note{margin-top:10px}
   .why2{margin-top:28px;max-width:70ch}
+  /* Full-width yellow band behind this section, starting and ending halfway through the gaps around it */
+  #why{--band:#ffe2a1;--gap:clamp(36px,4.500vw,64px)}
+  #why::before{box-shadow:0 0 0 7px var(--band)}
+  #why::after{content:"";position:absolute;z-index:-1;inset:calc(-1*var(--gap)) 0 var(--gap);background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax)}
   @media(max-width:860px){.facts>div+div{border:0;border-top:1px solid var(--line);margin-top:24px;padding-top:24px}.facts{grid-template-columns:minmax(0,1fr)}}
   </style>
   <section class="stop" data-n="✓" id="why">
