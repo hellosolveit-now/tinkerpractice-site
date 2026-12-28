@@ -105,34 +105,58 @@
     },
     {
      "@type": "Question",
-     "name": "Who can apply?",
+     "name": "What does the pilot involve?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Calculus instructors and department heads, anywhere in the US. Community colleges are especially welcome."
+      "text": "It’s for Calculus instructors and department heads anywhere in the US. You’d use it in your class about 2 hours a week, for 2 to 6 weeks, and you get paid for your participation. WestEd will work out the details with you. Community colleges are especially welcome."
      }
     },
     {
      "@type": "Question",
-     "name": "How much time does it take?",
+     "name": "How do students enter their work?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "About 2 hours a week for 2 to 6 weeks."
+      "text": "They can type it, say it out loud or upload a photo."
      }
     },
     {
      "@type": "Question",
-     "name": "Are instructors compensated?",
+     "name": "Does it use AI? What if it’s wrong?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. Participating instructors are compensated."
+      "text": "Yes. It’s AI guided by rules, working from a fixed library of problems. It checks its reading of a mistake with the student, so the student can confirm the reasoning behind the error."
      }
     },
     {
      "@type": "Question",
-     "name": "Does the form sign me up?",
+     "name": "What happens to student data?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. It is an interest form and doesn’t enroll you in the pilot. We’ll be in touch by email."
+      "text": "For the study, student data is stripped of personally identifying information, and we follow our IRB protocol."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work with Canvas?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not yet. For now it’s a standalone web app. We plan to integrate it with Canvas later."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do students pay anything?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The pilot is free for students."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does applying commit me to anything?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Applying doesn’t commit you or enroll you in the pilot. We’ll email you either way."
      }
     },
     {
@@ -196,7 +220,7 @@ button{font:600 16px Inter,"Inter Stand-in",Arial,sans-serif;color:var(--ink);cu
 nav{max-width:1180px;margin:auto;height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
 nav div{display:flex;gap:clamp(16px,3vw,40px);margin-left:auto}nav div a{text-decoration:none;font-size:16px;padding:10px 0;white-space:nowrap}nav div a:hover{text-decoration:underline}
 nav .go{min-height:44px;padding:0 22px;display:none}.on nav .go{display:inline-flex}
-@media(max-width:760px){nav{height:66px;gap:12px}nav .logo{font-size:19px;padding:8px 14px}nav .go{display:inline-flex;padding:0 16px;font-size:15px}nav div{display:none}}
+@media(max-width:760px){nav{height:66px;gap:12px}nav .logo{font-size:19px;padding:8px 14px}nav .go{padding:0 16px;font-size:15px}nav div{display:none}}
 @media(max-width:440px){nav .rest{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 .hero{padding:0 max(5vw,20px) clamp(56px,7vw,96px)}
 h1{position:relative;z-index:0}@media(min-width:481px) and (max-width:860px){h1 br{display:none}}h1 span{white-space:nowrap}h1 mark,h1 u{position:relative;color:inherit;background:none;text-decoration:none}
@@ -209,7 +233,9 @@ h1 em{font-style:normal;color:var(--red)}
 .hero .in{min-height:min(620px,calc(100vh - 150px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,2.4vw,34px) clamp(32px,5vw,72px);align-items:center;padding-top:clamp(16px,3vw,40px)}
 .eye{font-weight:600;margin-top:18px;text-wrap:balance}
 .offer{margin-top:14px;gap:10px}.offer li{font-size:16px;padding-left:38px}.offer li::before{width:24px;height:24px;top:0;background-size:contain}
-.alt{font-size:16px;color:var(--soft);margin-top:14px}.alt a{display:inline-block;padding:10px 0;color:var(--ink)}
+.alt{font-size:16px;color:var(--soft);margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.alt .go{background:none;min-height:44px;padding:0 20px}
+.ask1{font-weight:600;font-size:20px;line-height:1.35;margin-top:30px}.ask1+.btns{margin-top:14px}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .puz{background:var(--yel)}.puz{padding-bottom:18px}.puz h2{text-align:center;font-size:clamp(19px,1.700vw,22px);line-height:1.35;letter-spacing:-.01em;text-wrap:wrap}
 #cube{display:block;width:100%;height:clamp(250px,40vh,340px);margin:6px 0 10px;touch-action:pan-y;cursor:grab;overflow:visible}#cube:active{cursor:grabbing}
@@ -221,38 +247,39 @@ h1 em{font-style:normal;color:var(--red)}
 @keyframes lg{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
 .walk .lg{animation:lg .14s linear infinite alternate}.walk .b{animation-direction:alternate-reverse}
 .bit{position:fixed;z-index:9;pointer-events:none;font-weight:600;font-size:26px;line-height:1}
-@media(max-width:340px){h1{font-size:37px}}
+@media(max-width:340px){h1{font-size:37px}}@media(max-width:480px){.under{flex-wrap:wrap;gap:12px}#say{flex:1 1 100%}}
 .logo sup,.tp sup{font:600 .55em/0 Inter,"Inter Stand-in",Arial,sans-serif;vertical-align:.75em;margin-left:.1em}
 /* Who is behind it: a strip under both columns, and above the puzzle on phones */
 .by{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:16px 32px;border-top:1px solid #e8d9bf;border-bottom:1px solid #e8d9bf;padding:24px 0}
-.by li{display:grid;gap:4px;line-height:1.3}.by span{font-size:16px;color:var(--soft)}.by b{font-weight:600;font-size:24px;letter-spacing:-.01em}
+.by li{display:grid;align-content:start;gap:4px;line-height:1.3}.by span{font-size:16px;color:var(--soft)}.by b{font-weight:600;font-size:22px;letter-spacing:-.01em}
 @media(max-width:860px){.by{order:1}.puz{order:2}}
-@media(max-width:600px){.by{grid-template-columns:minmax(0,1fr);gap:10px;padding:18px 0}.by li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px}.by b{font-size:18px}#s1 text,#s2 text{font-size:34px;transform:translateY(4px)}}
+@media(max-width:600px){.by{grid-template-columns:minmax(0,1fr);gap:10px;padding:18px 0}.by li{gap:1px}.by b{font-size:19px}#s1 text,#s2 text{font-size:34px;transform:translateY(4px)}}
 @media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="bar" id="bar"><nav aria-label="Main"><a class="logo" href="#top">Tinker<b>PRACTICE</b><sup>™</sup></a>
-  <div><a href="#how">How it works</a><a href="#why">Why it works</a><a href="#questions">Questions</a><a href="#waitlist">Waitlist</a></div>
+  <div><a href="#how">How it works</a><a href="#why">Why it works</a><a href="#questions">FAQs</a><a href="#waitlist">Join waitlist</a></div>
   <a class="go apply" href="#apply"><span>Apply<span class="rest"> for the pilot</span></span></a></nav></div>
 <header class="hero" id="top">
   <div class="in">
     <div>
       <h1>Math practice <br>designed to <br><mark>uncover</mark> <span>and <u>fix</u></span> <br><em>misconceptions.</em></h1>
       <p class="lead">Helping instructors create personalized practice pathways for college math students.</p>
+      <p class="ask1" id="who">Teaching Calculus in Spring 2027?</p>
       <p class="btns"><a class="go apply" href="#apply">Apply for the pilot <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h15M10.500 1.500 16 7l-5.500 5.500"/></svg></a></p>
-      <p class="eye" id="call">Calculus, Spring 2027. Apply by January 20.</p>
-      <div id="offer"><ul class="ticks offer"><li>Participating instructors are compensated</li><li>About 2 hours a week for 2 to 6 weeks</li></ul>
-      <p class="alt">Not teaching this spring? <a href="#waitlist">Join the waitlist</a></p></div>
+      <p class="eye" id="call">Apply by January 20 to join our IRB-approved study.</p>
+      <div id="offer"><ul class="ticks offer"><li>Get paid for your participation</li><li>Use it in your class about 2 hours a week, for 2 to 6 weeks (flexible)</li></ul>
+      <p class="alt">Not teaching this spring? <a class="go line" href="#waitlist">Join the waitlist</a></p></div>
     </div>
     <div class="panel puz">
-      <h2>Each side is 1 unit. What’s the ant’s shortest path from A to B?</h2>
+      <h2>Each side of the cubical box is 1 unit. What’s the ant’s shortest path from A to B?</h2>
       <svg id="cube" viewBox="0 0 400 350" tabindex="0" role="slider" aria-label="Where the ant crosses the edge of a cube with sides of 1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></svg>
       <div class="opts" id="opts"><button aria-pressed="false">√3</button><button aria-pressed="false">1 + √2</button><button class="ok" aria-pressed="false">√5</button></div>
-      <div class="under"><p id="say" aria-live="polite">Take a guess, or drag across the cube.</p><button id="flat" aria-pressed="false" hidden>Flatten</button></div>
+      <div class="under"><p id="say" aria-live="polite">Take a guess, or drag across the box.</p><button id="flat" aria-pressed="false" hidden>Flatten</button></div>
     </div>
     <ul class="by" aria-label="Who is behind TinkerPRACTICE">
       <li><span>Developed by</span> <b>YouLEAD Academy</b></li>
       <li><span>Independent research partner</span> <b>WestEd</b></li>
-      <li><span>Supported by</span> <b>ED/IES</b></li>
+      <li><span>Supported by</span> <b>Institute of Education Sciences</b> <span>U.S. Department of Education (ED/IES)</span></li>
     </ul>
   </div>
 </header>
@@ -274,6 +301,9 @@ h1 em{font-style:normal;color:var(--red)}
 @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}@media(max-width:440px){.stop::before{width:32px;height:32px;margin-left:-16px;font-size:15px}.stop .panel{padding:18px 14px}}
 
 .game{text-align:center}.ask{font-size:18px}
+.also{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.also b{font-weight:600}
+#work{font-size:20px;font-weight:500;margin-top:10px;color:var(--soft)}#work:empty{display:none}
+.hints{background:var(--pale);border-radius:14px;padding:14px 18px;margin-top:6px;text-align:left;display:grid;gap:4px}
 #ans{font-size:clamp(38px,5.500vw,66px);font-weight:500;letter-spacing:-.04em;line-height:1.3;white-space:nowrap}
 .pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .pick button{background:#fff;box-shadow:inset 0 0 0 1px var(--edge);min-height:56px;padding:8px 10px;line-height:1.25;font-weight:500;transition:transform .15s}
@@ -295,7 +325,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--red);cursor
 .cells .s{background:#fff;box-shadow:inset 0 0 0 2px var(--red);color:var(--red)}
 .key{font-size:16px;color:var(--soft);margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 16px}.key span{display:flex;align-items:center;gap:7px}.key i{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font:600 13px/1 Inter,"Inter Stand-in",Arial,sans-serif}
 @media(max-width:560px){.cells{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.count{display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:6px}#left{font-size:58px;font-weight:300;line-height:1;letter-spacing:-.05em;color:var(--red)}#need{font-weight:500;line-height:1.4}
+.count{display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:6px}#left{flex:none;font-size:58px;font-weight:300;line-height:1;letter-spacing:-.05em;color:var(--red)}#need{font-weight:500;line-height:1.4}
 </style>
 <div class="wrap"><div class="story" id="story">
   <div id="line" aria-hidden="true"><i id="done"></i><svg id="walker"><use href="#ant" width="46" height="33"/></svg></div>
@@ -303,13 +333,15 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--red);cursor
   <section class="stop start" data-n="A" id="how">
     <h2>Follow up on misconceptions in your next class</h2>
     <p class="lead">A student writes <span class="sum">(3 + x)² = 9 + x²</span>. Here is what <span class="tp">Tinker<b>PRACTICE</b><sup>™</sup></span> does with it.</p>
+    <p class="lead">The same slip follows students into Calculus: write <span class="sum">(x + h)² as x² + h²</span>, and the derivative of x² comes out as 0.</p>
   </section>
 
   <section class="stop two" data-n="1">
     <div><h2>Discover the wrong turn</h2>
-      <p class="lead">Students show their work. The diagnostic engine traces where it went off course and names the misconception. The same problem can go wrong in different ways, so try it yourself.</p></div>
+      <p class="lead">After students show their work, the diagnostic engine traces where it went off course and names the misconception. The same problem can go wrong in different ways, so try it yourself.</p></div>
     <div class="panel white game">
       <p class="ask" id="ask">A student expands (3 + x)²</p>
+      <p id="work"></p>
       <p id="ans" aria-live="polite"></p>
       <div class="pick" id="pick"></div>
       <div id="tell" aria-live="polite"></div>
@@ -320,7 +352,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--red);cursor
 
   <section class="stop two" data-n="2">
     <div><h2>Practice the difference</h2>
-      <p class="lead">The next step matches the mistake. For the student who wrote 9 + x², it can be a contrastive pair: two near-identical problems, side by side, so the difference is hard to miss.</p></div>
+      <p class="lead">Next, students practice the exact idea they’re missing. For the student who wrote 9 + x², it can be a contrastive pair: two near-identical problems, side by side, so the difference is hard to miss.</p></div>
     <div class="panel white">
       <div class="eq">
         <div><strong>(3<span>·</span>x)²</strong><svg id="s1" viewBox="0 0 300 300" role="img" aria-label="Nine x by x tiles"></svg></div>
@@ -328,6 +360,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--red);cursor
       </div>
       <label class="xs" for="xval"><span id="xv">x = 2</span><input type="range" id="xval" min="1" max="4" step="0.5" value="2"></label>
       <p id="miss" aria-live="polite"></p>
+      <p class="also">The same idea works in Calculus: compare the derivative of <b>x² + sin x</b> with the derivative of <b>x² · sin x</b>.</p>
     </div>
   </section>
 
@@ -337,13 +370,14 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--red);cursor
       <p class="lead">You review, curate and assign the practice pathways your students get.</p></div>
     <div class="panel white">
       <div class="count"><div id="left"></div><p id="need" aria-live="polite"></p></div>
-      <div id="rows"></div><p class="key"><span><i style="background:var(--red);color:#fff" aria-hidden="true">!</i>Stuck</span><span><i style="background:var(--yel);color:var(--ink)" aria-hidden="true">✓</i>Fixed it in practice</span><span><i style="box-shadow:inset 0 0 0 2px var(--red);color:var(--red)" aria-hidden="true">→</i>Practice sent</span></p><p class="key">Sample class</p>
+      <div id="rows"></div><p class="key"><span><i style="background:var(--red);color:#fff" aria-hidden="true">!</i>Stuck</span><span><i style="background:var(--yel);color:var(--ink)" aria-hidden="true">✓</i>Fixed it in practice</span><span><i style="box-shadow:inset 0 0 0 2px var(--red);color:var(--red)" aria-hidden="true">→</i>Practice sent</span></p><p class="key">Sample class. Each row shows the same 8 students.</p>
     </div>
   </section>
 
   <style>
   .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:32px;padding:clamp(24px,3vw,40px) 0}
   .facts>div{padding:0 clamp(20px,2.500vw,36px)}.facts>div+div{border-left:1px solid var(--line)}.facts h3{margin-bottom:8px}.facts .note{margin-top:10px}
+  .six{display:block;font-size:58px;font-weight:300;line-height:1;letter-spacing:-.05em;color:var(--red);margin:4px 0 6px}.facts .more{margin-top:14px;padding-top:16px;border-top:1px solid var(--line)}
   .why2{margin-top:28px;max-width:70ch}
   /* Full-width yellow band behind this section, starting and ending halfway through the gaps around it */
   #why{--band:#ffe2a1;--gap:clamp(36px,4.500vw,64px)}
@@ -352,13 +386,13 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--red);cursor
   @media(max-width:860px){.facts>div+div{border:0;border-top:1px solid var(--line);margin-top:24px;padding-top:24px}.facts{grid-template-columns:minmax(0,1fr)}}
   </style>
   <section class="stop" data-n="✓" id="why">
-    <h2>Why each step works</h2>
+    <h2>Built on learning science research</h2>
     <div class="panel white facts">
-      <div><h3>Discover the wrong turn</h3><p>In middle school science, teachers who could predict their students’ common wrong answers saw larger learning gains.</p><p class="note"><a href="https://psycnet.apa.org/record/2013-34428-006">Sadler et al., 2013</a></p></div>
-      <div><h3>Practice the difference</h3><p>In one online course, extra practice was linked to about six times the learning benefit of extra reading or video.</p><p class="note"><a href="https://doi.org/10.1145/2724660.2724681">Koedinger et al., 2015</a></p></div>
-      <div><h3>Bring it back to class</h3><p>Feedback on the task and on how a student approached it is central to our design.</p><p class="note"><a href="https://journals.sagepub.com/doi/abs/10.3102/003465430298487">Hattie &amp; Timperley, 2007</a></p></div>
+      <div><h3>Discover the wrong turn</h3><p>In middle school science, teachers’ knowledge of student misconceptions was linked to larger learning gains.</p><p class="note"><a href="https://psycnet.apa.org/record/2013-34428-006">Sadler et al., 2013</a></p></div>
+      <div><h3>Practice the difference</h3><p><b class="six">6x</b> the learning benefit from extra practice, compared with extra reading or video, in one online psychology course.</p><p class="note"><a href="https://doi.org/10.1145/2724660.2724681">Koedinger et al., 2015</a></p><p class="more">In 7th-grade algebra, students who compared solution methods side by side gained more skill and flexibility than those who studied them one at a time.</p><p class="note"><a href="https://doi.org/10.1037/0022-0663.99.3.561">Rittle-Johnson &amp; Star, 2007</a></p></div>
+      <div><h3>Bring it back to class</h3><p>Feedback is a powerful influence on learning, for better or worse. The type of feedback matters.</p><p class="note"><a href="https://journals.sagepub.com/doi/abs/10.3102/003465430298487">Hattie &amp; Timperley, 2007</a></p></div>
     </div>
-    <p class="why2"><span class="tp">Tinker<b>PRACTICE</b><sup>™</sup></span> is being developed for College Algebra and Calculus I by YouLEAD Academy, with WestEd as independent research partner. Supported by ED/IES.</p>
+    <p class="why2"><span class="tp">Tinker<b>PRACTICE</b><sup>™</sup></span> is being developed for College Algebra and Calculus I. The Spring 2027 pilot will test how well it works.</p>
   </section>
 
   <style>
@@ -378,10 +412,10 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--red);cursor
   <section class="stop end two" data-n="B" id="apply">
     <div><h2>Now, your Calculus class</h2>
       <p class="lead">We’re choosing a small group of instructors for the Spring 2027 pilot. Community colleges are especially welcome.</p>
-      <ul class="ticks"><li>Calculus instructors and department heads, anywhere in the US</li><li>About 2 hours a week for 2 to 6 weeks</li><li>Participating instructors are compensated</li><li>Apply by Wednesday, January 20, 2027</li></ul></div>
+      <ul class="ticks"><li>Calculus instructors and department heads, anywhere in the US</li><li>Use it in your class about 2 hours a week, for 2 to 6 weeks. This is tentative: WestEd will work out the details with you</li><li>Get paid for your participation</li><li>Apply by Wednesday, January 20, 2027</li></ul></div>
     <div class="panel white" id="card">
       <form id="pilot" action="https://docs.google.com/forms/d/e/1FAIpQLSdra3MEdQrh5M70wOyU4s1hOCOkbWc-K4t278bAUydZyuKNuQ/formResponse" method="POST" target="_blank">
-      <div class="wide"><h3>Apply for the Calculus pilot</h3><p class="note">Submitting this form helps us select our spring cohort—we’ll follow up by email.</p></div>
+      <div class="wide"><h3>Apply for the Calculus pilot</h3><p class="note">We’ll use your answers to choose our spring group.</p></div>
       <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
       <label>Name<input name="entry.141238713" autocomplete="name" pattern=".*\S.*" title="Please fill this in" required></label>
       <label>Work email<input name="emailAddress" type="email" autocomplete="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="Enter a full email address, like name@college.edu" required></label>
@@ -389,14 +423,14 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--red);cursor
       <label>Your role<select name="entry.383300237" required><option value="">Choose one</option><option>Calculus instructor</option><option>Department head</option><option>Both</option></select></label>
       <label class="wide">Type of college<select name="entry.490425994" required><option value="">Choose one</option><option>Community college</option><option>Four-year college or university</option><option>Other</option></select></label>
       <fieldset class="wide"><legend>About your class <span class="opt">(optional)</span></legend>
-      <label>Calculus sections this spring<input name="entry.1346658718" inputmode="numeric" autocomplete="off"></label>
-      <label>Students, roughly<input name="entry.1444688214" inputmode="numeric" autocomplete="off"></label>
+      <label>Calculus sections<input name="entry.1346658718" inputmode="numeric" autocomplete="off"></label>
+      <label>Total students (roughly)<input name="entry.1444688214" inputmode="numeric" autocomplete="off"></label>
       <label class="wide">What do your students get stuck on most?<textarea name="entry.568632022"></textarea></label>
       </fieldset>
       <button class="go wide">Apply for the pilot</button>
       <p class="msg wide" role="status"></p>
       </form>
-      <p class="note">This is an interest form. It doesn’t enroll you in the pilot. Questions? <a href="mailto:hello@youlead.cc">hello@youlead.cc</a></p></div>
+      <p class="note">Applying doesn’t commit you to anything. We’ll email you either way. Questions? <a href="mailto:hello@youlead.cc">hello@youlead.cc</a></p></div>
   </section>
 </div></div>
 
@@ -419,7 +453,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-
 </style>
 <div class="wrap"><section class="after" id="questions">
   <h2>Questions instructors ask</h2>
-  <div class="qs"><details open><summary>How would my class use it?</summary><p>In class, you work through an example with gaps together, then vary one feature and see what changes. After class, students practice on their own for revision, homework or self-study.</p></details><details><summary>Who can apply?</summary><p>Calculus instructors and department heads, anywhere in the US. Community colleges are especially welcome.</p></details><details><summary>How much time does it take?</summary><p>About 2 hours a week for 2 to 6 weeks.</p></details><details><summary>Are instructors compensated?</summary><p>Yes. Participating instructors are compensated.</p></details><details><summary>Does the form sign me up?</summary><p>No. It is an interest form and doesn’t enroll you in the pilot. We’ll be in touch by email.</p></details><details><summary>What if I can’t join this spring?</summary><p><a href="#waitlist">Join the waitlist</a> and we’ll email you when the finished product is ready to try.</p></details></div>
+  <div class="qs"><details open><summary>How would my class use it?</summary><p>In class, you work through an example with gaps together, then vary one feature and see what changes. After class, students practice on their own for revision, homework or self-study.</p></details><details><summary>What does the pilot involve?</summary><p>It’s for Calculus instructors and department heads anywhere in the US. You’d use it in your class about 2 hours a week, for 2 to 6 weeks, and you get paid for your participation. WestEd will work out the details with you. Community colleges are especially welcome.</p></details><details><summary>How do students enter their work?</summary><p>They can type it, say it out loud or upload a photo.</p></details><details><summary>Does it use AI? What if it’s wrong?</summary><p>Yes. It’s AI guided by rules, working from a fixed library of problems. It checks its reading of a mistake with the student, so the student can confirm the reasoning behind the error.</p></details><details><summary>What happens to student data?</summary><p>For the study, student data is stripped of personally identifying information, and we follow our IRB protocol.</p></details><details><summary>Does it work with Canvas?</summary><p>Not yet. For now it’s a standalone web app. We plan to integrate it with Canvas later.</p></details><details><summary>Do students pay anything?</summary><p>No. The pilot is free for students.</p></details><details><summary>Does applying commit me to anything?</summary><p>No. Applying doesn’t commit you or enroll you in the pilot. We’ll email you either way.</p></details><details><summary>What if I can’t join this spring?</summary><p><a href="#waitlist">Join the waitlist</a> and we’ll email you when the finished product is ready to try.</p></details></div>
   <div class="panel wl" id="waitlist"><div><h2>Try it when it’s ready</h2><p>Not teaching this spring, or just curious? Join the waitlist and we’ll email you when the finished product is ready to try.</p></div>
   <form id="news" action="https://docs.google.com/forms/d/e/1FAIpQLSe_mVy4MeaYOuC2w9T-yBGmJPU0Pgumq6AFMAPXlNYjEeZazg/formResponse" method="POST" target="_blank">
     <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
@@ -492,9 +526,9 @@ const len=()=>Math.hypot(1,u)+Math.hypot(1,1-u);
 const fold=to=>{const a=t;$('flat').textContent=to?'Unflatten':'Flatten';$('flat').setAttribute('aria-pressed',!!to);return [a==to?1:650,p=>t=a+(to-a)*(1-(1-p)**3)]};
 const walk=(ms=1500)=>[ms,p=>{w=p;walking=p<1}];
 function val(){$('cube').setAttribute('aria-valuenow',Math.round(u*100));$('cube').setAttribute('aria-valuetext','Path length '+len().toFixed(2))}
-btn[0].onclick=()=>{press(0);mode='tunnel';w=0;say('Ants can’t tunnel! Straight-line distance isn’t surface distance.');play(fold(0),[900,p=>{w=.24*Math.abs(Math.sin(p*9.42))*(1-p*.4);walking=p<1}],[1,()=>w=0])};
+btn[0].onclick=()=>{press(0);mode='tunnel';w=0;say('Not through the box! This ant has to walk on the surface.');play(fold(0),[900,p=>{w=.24*Math.abs(Math.sin(p*9.42))*(1-p*.4);walking=p<1}],[1,()=>w=0])};
 btn[1].onclick=()=>{press(1);mode='path';u=1;w=0;val();say('2.41. It stays on the surface, but there’s a shortcut. Drag the dot.');play(fold(0),walk())};
-btn[2].onclick=()=>{press(2);mode='path';u=.5;w=0;val();say('Yes! Lay two faces flat and it’s one straight line: √5, about 2.24.');play(fold(1),walk(),[1,()=>burst($('cube'))])};
+btn[2].onclick=()=>{press(2);mode='path';u=.5;w=0;val();say('Yes! Lay two faces flat and it’s one straight line: √5, about 2.24. In Calculus I, it’s an optimization problem.');play(fold(1),walk(),[1,()=>burst($('cube'))])};
 function cross(v){
   run++;walking=false;w=0;const was=u;u=Math.max(0,Math.min(1,v));if(Math.abs(u-.5)<.03)u=.5;
   mode='path';press(-1);val();
@@ -511,22 +545,29 @@ draw();
 
 /* Spot the mistake: answer, right choice, what happened, what the student gets next */
 const kinds=['All good','Small slip','Mixed up two ideas','Missing the idea'];
-const rounds=[['9 + x²',2,'This student squared each term and lost the middle, treating a sum like a product.','the student chooses SmartHINTS or a contrastive pair of problems, then tries again'],['9 + 5x + x²',1,'The idea is right: there are two middle terms. But 3x + 3x isn’t 5x.','a fine hint, then a retry'],['6 + 2x',3,'This student doubled instead of multiplying the bracket by itself.','a worked example with gaps to fill, then a pair to compare'],['9 + 6x + x²',0,'The reasoning is sound from start to finish.','a harder problem']];
+const rounds=[['3² + x²','9 + x²',2,'This student squared each term and lost the middle, treating a sum like a product.','the student chooses SmartHINTS or a contrastive pair of problems, then tries again',1],['9 + 3x + 3x + x²','9 + 5x + x²',1,'The idea is right: there are two middle terms. But 3x + 3x isn’t 5x.','a fine hint from SmartHINTS, “What is 3x + 3x?”, then a retry'],['No steps shown','6 + 2x',3,'It looks like doubling instead of squaring. But 6 + 2x is also the derivative of (3 + x)², so TinkerPRACTICE asks: “How did you get 6 + 2x?”','if it was doubling, a worked example with gaps to fill, then a pair to compare'],['9 + 3x + 3x + x²','9 + 6x + x²',0,'The reasoning is sound from start to finish.','a harder problem']];
 let rd=0,got=[];
 kinds.forEach((n,i)=>{const b=mk('button',n);b.onclick=()=>guess(i);$('pick').append(b)});
 const pb=[...$('pick').children];
 function deal(){
-  $('ans').textContent=rounds[rd][0];$('tell').textContent='';pb.forEach(b=>{b.disabled=false;b.className=''});dots();
+  $('work').textContent=rounds[rd][0];$('ans').textContent=rounds[rd][1];$('tell').textContent='';pb.forEach(b=>{b.disabled=false;b.className=''});dots();
   if(!calm)$('ans').animate([{transform:'translateY(24px) rotate(-3deg)',opacity:0},{transform:'none',opacity:1}],{duration:320,easing:'cubic-bezier(.2,1.5,.5,1)'});
 }
 function dots(){$('dots').replaceChildren(...rounds.map((_,i)=>mk('i','',i in got?(got[i]?'y':'n'):'')))}
 function guess(i){
-  const [,k,what,next]=rounds[rd],ok=i==k;got[rd]=ok;
+  const [,,k,what,next,hints]=rounds[rd],ok=i==k;got[rd]=ok;
   pb.forEach((b,j)=>{b.disabled=true;b.className=j==k?'y':j==i?'n':''});if(ok)burst(pb[i]);dots();
   const b=mk('button',rd<3?'Next':'See my score','go');b.onclick=()=>{if(rd<3){rd++;deal();pb[0].focus({preventScroll:true})}else score()};
-  $('tell').replaceChildren(mk('div',(ok?'':'Not quite. ')+what),mk('div','Next up: '+next+'.'),b);b.focus({preventScroll:true});
+  $('tell').replaceChildren(mk('div',(ok?'':`We’d call this one “${kinds[k]}.” `)+what),mk('div','Next up: '+next+'.'),...(hints?[smart()]:[]),b);b.focus({preventScroll:true});
+}
+/* SmartHINTS: a coarse hint points the way, a fine hint gets specific */
+function smart(){
+  const d=mk('div','','hints');
+  for(const [n,t] of [['SmartHINTS','go from coarse to fine.'],['Coarse hint:','“Multiply the bracket by itself.”'],['Fine hint:','“Write (3 + x)(3 + x). What’s missing?”']]){const p=mk('p','');p.append(mk('b',n),' '+t);d.append(p)}
+  return d;
 }
 function score(){
+  $('work').textContent='';
   const n=got.filter(Boolean).length;$('ans').textContent=n+' of 4';
   const b=mk('button','Play again','go');b.onclick=()=>{rd=0;got=[];deal();pb[0].focus({preventScroll:true})};
   $('tell').replaceChildren(mk('div','TinkerPRACTICE is built to do this for every student. If it isn’t sure, it asks one “why” question before deciding.'),b);b.focus({preventScroll:true});if(n==4)burst($('ans'));
@@ -534,12 +575,13 @@ function score(){
 deal();
 
 /* Sample class: . not seen, r fixed in practice, f stuck, s sorted */
-const cls=[['Squares each term of a sum','rf.rf.rf'],['Cancels terms, not factors','.r.f..r.'],['Reads f(x + h) as f(x) + h','r..rf..r'],['Multiplies derivatives','..rf..r.']];
+const cls=[['Multiplies derivatives','..rf..r.'],['Reads f(x + h) as f(x) + h','r..rf..r'],['Squares each term of a sum','rf.rf.rf'],['Cancels terms, not factors','.r.f..r.']];
 $('rows').innerHTML=cls.map(([a,q])=>`<div class="row" role="group" aria-label="${a}">${a}<div class="cells">${[...q].map((c,j)=>c=='f'?`<button class="f" aria-label="Student ${j+1}, stuck: send practice" aria-pressed="false">!</button>`:c=='r'?`<i class="r" role="img" aria-label="Student ${j+1}, fixed it in practice">✓</i>`:'<i aria-hidden="true"></i>').join('')}</div></div>`).join('');
 const stuck=[...$('rows').querySelectorAll('button')];
+const who=new Set(cls.flatMap(([,q])=>[...q].flatMap((c,j)=>c=='f'?[j]:[]))).size;
 function count(){
-  const n=stuck.filter(b=>b.className=='f').length;$('left').textContent=n;
-  $('need').textContent=n==stuck.length?'students are stuck. Tap red to send practice.':n?(n==1?'student':'students')+' to go.':'All sorted. That’s your next class planned.';return n;
+  const n=stuck.filter(b=>b.className=='f').length;$('left').textContent=n||'→';
+  $('need').textContent=n==stuck.length?`sticking points across ${who} students. Tap red to send practice.`:n?(n==1?'sticking point':'sticking points')+' to go.':'Practice sent. Check back before class to see who fixed it.';return n;
 }
 stuck.forEach(b=>b.onclick=()=>{const on=b.className=='f';b.className=on?'s':'f';b.textContent=on?'→':'!';b.setAttribute('aria-pressed',on);
   if(!calm)b.animate([{transform:'scale(.6)'},{transform:'scale(1.2)'},{transform:'none'}],280);if(!count()&&on)burst($('left'))});
@@ -598,7 +640,7 @@ wire($('news'),'Thank you for caring about your students.',mk('p','We do too. We
 
 /* Applications close at the end of January 20, 2027, Pacific time */
 if(Date.now()>=Date.parse('2027-01-21T00:00:00-08:00')){
-  $('call').textContent='Applications for the Spring 2027 pilot have closed.';$('offer').remove();
+  $('call').textContent='Applications for the Spring 2027 pilot have closed.';$('offer').remove();$('who').remove();
   document.querySelectorAll('a.apply').forEach(a=>{a.textContent='Join the waitlist';a.href='#waitlist'});
   $('pilot').replaceWith(mk('p','Applications closed on January 20, 2027. You can still join the waitlist below.'));
 }
