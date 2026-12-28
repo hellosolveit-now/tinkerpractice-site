@@ -235,7 +235,6 @@ h1 em{font-style:normal;color:var(--red)}
 .offer{margin-top:14px;gap:10px}.offer li{font-size:16px;padding-left:38px}.offer li::before{width:24px;height:24px;top:0;background-size:contain}
 .alt{font-size:16px;color:var(--soft);margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
 .alt .go{background:none;min-height:44px;padding:0 20px}
-.ask1{font-weight:600;font-size:20px;line-height:1.35;margin-top:30px}.ask1+.btns{margin-top:14px}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .puz{background:var(--yel)}.puz{padding-bottom:18px}.puz h2{text-align:center;font-size:clamp(19px,1.700vw,22px);line-height:1.35;letter-spacing:-.01em;text-wrap:wrap}
 #cube{display:block;width:100%;height:clamp(250px,40vh,340px);margin:6px 0 10px;touch-action:pan-y;cursor:grab;overflow:visible}#cube:active{cursor:grabbing}
@@ -264,10 +263,9 @@ h1 em{font-style:normal;color:var(--red)}
     <div>
       <h1>Math practice <br>designed to <br><mark>uncover</mark> <span>and <u>fix</u></span> <br><em>misconceptions.</em></h1>
       <p class="lead">Helping instructors create personalized practice pathways for college math students.</p>
-      <p class="ask1" id="who">Teaching Calculus in Spring 2027?</p>
       <p class="btns"><a class="go apply" href="#apply">Apply for the pilot <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h15M10.500 1.500 16 7l-5.500 5.500"/></svg></a></p>
-      <p class="eye" id="call">Apply by January 20 to join our IRB-approved study.</p>
-      <div id="offer"><ul class="ticks offer"><li>Get paid for your participation</li><li>Use it in your class about 2 hours a week, for 2 to 6 weeks (flexible)</li></ul>
+      <p class="eye" id="call">Help your Calculus students get unstuck. Join our spring study by January 20.</p>
+      <div id="offer"><ul class="ticks offer"><li>Paid, IRB-approved research study</li><li>Runs on your schedule (~2 hrs/week, 2–6 weeks)</li></ul>
       <p class="alt">Not teaching this spring? <a class="go line" href="#waitlist">Join the waitlist</a></p></div>
     </div>
     <div class="panel puz">
@@ -640,7 +638,7 @@ wire($('news'),'Thank you for caring about your students.',mk('p','We do too. We
 
 /* Applications close at the end of January 20, 2027, Pacific time */
 if(Date.now()>=Date.parse('2027-01-21T00:00:00-08:00')){
-  $('call').textContent='Applications for the Spring 2027 pilot have closed.';$('offer').remove();$('who').remove();
+  $('call').textContent='Applications for the Spring 2027 pilot have closed.';$('offer').remove();
   document.querySelectorAll('a.apply').forEach(a=>{a.textContent='Join the waitlist';a.href='#waitlist'});
   $('pilot').replaceWith(mk('p','Applications closed on January 20, 2027. You can still join the waitlist below.'));
 }
